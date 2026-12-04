@@ -2,12 +2,76 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg+xml" href="/portfolio.jpg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Portfolio</title>
+    <title>Senjeev G | Full Stack Developer</title>
+    <meta
+      name="description"
+      content="Senjeev G is a full stack developer at Foxsense Innovations building Chrome extensions, secure credential workflows, REST APIs and data pipelines with React, TypeScript, NestJS, Node.js and Python."
+    />
+    <meta name="author" content="Senjeev G" />
+    <link rel="canonical" href="https://senjeev.vercel.app/" />
+    <meta name="theme-color" content="#eef1f4" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Senjeev G" />
+    <meta property="og:title" content="Senjeev G | Full Stack Developer" />
+    <meta
+      property="og:description"
+      content="Chrome extensions, secure credential workflows, REST APIs and data pipelines with React, TypeScript, NestJS, Node.js and Python."
+    />
+    <meta property="og:url" content="https://senjeev.vercel.app/" />
+    <meta property="og:image" content="https://senjeev.vercel.app/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Senjeev G, full stack developer" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Senjeev G | Full Stack Developer" />
+    <meta
+      name="twitter:description"
+      content="Chrome extensions, secure credential workflows, REST APIs and data pipelines."
+    />
+    <meta name="twitter:image" content="https://senjeev.vercel.app/og-image.png" />
+
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+
+
+    <script>
+      // Apply the saved or system theme before first paint to avoid a flash.
+      (function () {
+        var theme;
+        try {
+          theme = localStorage.getItem("theme");
+        } catch (e) {}
+        if (theme !== "dark" && theme !== "light") {
+          theme = window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+        }
+        document.documentElement.dataset.theme = theme;
+      })();
+    </script>
+
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Person",
+        "name": "Senjeev G",
+        "jobTitle": "Full Stack Developer",
+        "worksFor": { "@type": "Organization", "name": "Foxsense Innovations" },
+        "alumniOf": "Coimbatore Institute of Technology",
+        "url": "https://senjeev.vercel.app/",
+        "email": "mailto:senjeevganesan77@gmail.com",
+        "sameAs": ["https://github.com/Senjeev", "https://www.linkedin.com/in/senjeev-g77/"]
+      }
+    </script>
   </head>
   <body>
     <div id="root"></div>
+    <noscript>
+      <p style="padding: 2rem; font-family: system-ui, sans-serif">
+        Senjeev G, full stack developer. Email senjeevganesan77@gmail.com or see
+        <a href="https://github.com/Senjeev">github.com/Senjeev</a>.
+      </p>
+    </noscript>
     <script type="module" src="/src/main.jsx"></script>
   </body>
 </html>

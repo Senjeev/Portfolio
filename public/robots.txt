@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://senjeev.vercel.app/sitemap.xml

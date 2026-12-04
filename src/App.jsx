@@ -1,40 +1,29 @@
-import About from "./components/About";
-import Contact from "./components/Contact";
-import Home from "./components/Home";
-import NavBar from "./components/NavBar";
-import Portfolio from "./components/Portfolio";
-import Skills from "./components/Skills";
-import SocialLinks from "./components/SocialLinks";
-import Experience from "./components/Experience";
+import { Header } from "./components/layout/Header";
+import { Footer } from "./components/layout/Footer";
+import { BackToTop } from "./components/layout/BackToTop";
+import { Hero } from "./components/sections/Hero";
+import { About } from "./components/sections/About";
+import { Experience } from "./components/sections/Experience";
+import { Skills } from "./components/sections/Skills";
+import { Projects } from "./components/sections/Projects";
+import { Education } from "./components/sections/Education";
+import { Contact } from "./components/sections/Contact";
+
 function App() {
   return (
     <>
-      <div className=" flex flex-col">
-        <div>
-          <NavBar></NavBar>
-        </div>
-        <div className="">
-          <Home></Home>
-          <div>
-            <About></About>
-          </div>
-          <div>
-            <Experience></Experience>
-          </div>
-          <div>
-            <Portfolio></Portfolio>
-          </div>
-          <div>
-            <Skills></Skills>
-          </div>
-          <div className="">
-            <Contact></Contact>
-          </div>
-          <div>
-            <SocialLinks></SocialLinks>
-          </div>
-        </div>
-      </div>
+      <Header />
+      <main id="main" tabIndex={-1} className="focus:outline-none">
+        <Hero />
+        <About />
+        <Experience />
+        <Skills />
+        <Projects />
+        <Education />
+        <Contact />
+      </main>
+      <Footer />
+      <BackToTop />
     </>
   );
 }

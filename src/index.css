@@ -1,13 +1,130 @@
-@import url('https://fonts.googleapis.com/css2?family=Raleway:ital,wght@0,100..900;1,100..900&display=swap');
-@import url('https://fonts.googleapis.com/css2?family=Great+Vibes&family=Raleway:ital,wght@0,100..900;1,100..900&display=swap');
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
-@layer base{
-  html{
-    font-family:"Raleway", sans-serif;
+@layer base {
+  :root {
+    --paper: 238 241 244;
+    --surface: 248 250 252;
+    --ink: 20 32 43;
+    --muted: 80 95 110;
+    --rule: 204 213 221;
+    --accent: 44 80 205;
+    --accent-soft: 221 229 251;
+    --on-accent: 255 255 255;
+    --ok: 22 120 74;
+    --danger: 180 35 45;
+    color-scheme: light;
+  }
+
+  :root[data-theme="dark"] {
+    --paper: 15 22 30;
+    --surface: 23 33 44;
+    --ink: 228 234 240;
+    --muted: 150 165 180;
+    --rule: 46 60 75;
+    --accent: 140 168 255;
+    --accent-soft: 32 46 86;
+    --on-accent: 12 18 34;
+    --ok: 96 205 150;
+    --danger: 255 128 128;
+    color-scheme: dark;
+  }
+
+  html {
+    -webkit-text-size-adjust: 100%;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    html {
+      scroll-behavior: smooth;
+    }
+  }
+
+  body {
+    @apply bg-paper font-sans text-ink antialiased;
+    font-size: 1.0625rem;
+    line-height: 1.6;
+    font-optical-sizing: auto;
+    text-rendering: optimizeLegibility;
+  }
+
+  section[id] {
+    scroll-margin-top: 4.5rem;
+  }
+
+  ::selection {
+    @apply bg-accent text-on-accent;
+  }
+
+  :focus-visible {
+    outline: 2px solid rgb(var(--accent));
+    outline-offset: 3px;
+    border-radius: 4px;
+  }
+
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
   }
 }
 
+@layer components {
+  .page-x {
+    @apply mx-auto w-full max-w-page px-5 sm:px-8;
+  }
 
+  .link {
+    @apply text-ink underline decoration-rule decoration-1 underline-offset-[5px] transition-colors hover:text-accent hover:decoration-accent;
+  }
+
+  .btn {
+    @apply inline-flex min-h-[2.75rem] items-center justify-center gap-2 rounded-md px-5 text-[0.95rem] font-semibold transition-[background-color,color,box-shadow,transform] duration-150 active:translate-y-px;
+  }
+
+  .btn-primary {
+    @apply btn bg-accent text-on-accent hover:shadow-[0_6px_20px_-8px_rgb(var(--accent))];
+  }
+
+  .btn-quiet {
+    @apply btn border border-rule text-ink hover:border-ink;
+  }
+
+  .icon-btn {
+    @apply inline-flex h-11 w-11 items-center justify-center rounded-md text-muted transition-colors hover:bg-surface hover:text-ink;
+  }
+
+  .field {
+    @apply block w-full rounded-md border border-rule bg-surface px-4 py-3 text-base text-ink placeholder:text-muted/70 transition-colors focus:border-accent focus:outline-none focus:ring-2 focus:ring-accent/25;
+  }
+}
+
+/* The display face: condensed, heavy, large optical size. */
+.display {
+  font-variation-settings: "wdth" 75, "opsz" 96;
+  font-weight: 750;
+  letter-spacing: -0.025em;
+  line-height: 0.9;
+}
+
+.heading {
+  font-variation-settings: "wdth" 85, "opsz" 48;
+  font-weight: 700;
+  letter-spacing: -0.015em;
+  line-height: 1.05;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 1ms !important;
+    animation-delay: 0ms !important;
+    transition-duration: 1ms !important;
+  }
+}
