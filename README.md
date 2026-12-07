@@ -2,7 +2,7 @@
 
 Personal portfolio of Senjeev G, full stack developer. Live at [senjeev.vercel.app](https://senjeev.vercel.app).
 
-Built with React 18, Vite 5 and Tailwind CSS 3. The typeface, Bricolage Grotesque, is self-hosted through Fontsource.
+Built with React 18, Vite 5 and Tailwind CSS 3. The typeface, Bricolage Grotesque, is self-hosted in `public/fonts` (SIL Open Font License) and preloaded.
 
 ## Scripts
 

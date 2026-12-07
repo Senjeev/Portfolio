@@ -21,8 +21,8 @@ export function ArchitectureDiagram() {
         <style>{`
           .node { fill: rgb(var(--paper)); stroke: rgb(var(--rule)); stroke-width: 1.25; }
           .node-strong { fill: rgb(var(--accent-soft)); stroke: rgb(var(--accent)); stroke-width: 1.25; }
-          .t { fill: rgb(var(--ink)); font: 600 13px "Bricolage Grotesque Variable", sans-serif; }
-          .s { fill: rgb(var(--muted)); font: 400 11.5px "Bricolage Grotesque Variable", sans-serif; }
+          .t { fill: rgb(var(--ink)); font: 600 13px "Bricolage Grotesque", sans-serif; }
+          .s { fill: rgb(var(--muted)); font: 400 11.5px "Bricolage Grotesque", sans-serif; }
           .wire { stroke: rgb(var(--muted)); stroke-width: 1.25; fill: none; }
           .flow { stroke: rgb(var(--accent)); stroke-width: 2; fill: none; stroke-dasharray: 4 10; animation: flow 1.6s linear infinite; }
           .flow.rev { animation-direction: reverse; }

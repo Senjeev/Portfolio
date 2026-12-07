@@ -18,7 +18,7 @@ export default {
         danger: tone("danger"),
       },
       fontFamily: {
-        sans: ['"Bricolage Grotesque Variable"', "ui-sans-serif", "system-ui", "sans-serif"],
+        sans: ['"Bricolage Grotesque"', "ui-sans-serif", "system-ui", "sans-serif"],
       },
       maxWidth: {
         page: "76rem",

@@ -1,6 +1,9 @@
 /*
  * Scroll-driven motion.
  *
+ * Reveals use masks (clip-path) rather than fading, so text keeps full
+ * contrast at every frame.
+ *
  * Every effect here runs on CSS scroll timelines (animation-timeline), so it
  * is tied to scroll position, runs off the main thread and needs no library.
  * All of it sits behind two guards: the browser must support scroll timelines
@@ -148,19 +151,17 @@
     .rise-in {
       animation: rise-in linear both;
       animation-timeline: view();
-      animation-range: entry calc(var(--i, 0) * 6%) cover calc(22% + var(--i, 0) * 4%);
+      animation-range: entry calc(var(--i, 0) * 8%) entry calc(80% + var(--i, 0) * 8%);
     }
 
     @keyframes rise-in {
       from {
-        opacity: 0;
+        clip-path: inset(0 0 100% 0);
         transform: translateY(36px);
-        filter: blur(6px);
       }
       to {
-        opacity: 1;
+        clip-path: inset(-0.5em -0.5em -0.5em -0.5em);
         transform: none;
-        filter: none;
       }
     }
 
@@ -193,14 +194,12 @@
 
     @keyframes role-in {
       from {
-        opacity: 0;
+        clip-path: inset(0 100% 0 0);
         transform: translateX(-32px);
-        filter: blur(8px);
       }
       to {
-        opacity: 1;
+        clip-path: inset(-1em -1em -1em -3em);
         transform: none;
-        filter: none;
       }
     }
 
@@ -234,11 +233,11 @@
 
     @keyframes chip-in {
       from {
-        opacity: 0;
+        clip-path: inset(100% 0 0 0 round 6px);
         transform: translateY(18px) scale(0.85);
       }
       to {
-        opacity: 1;
+        clip-path: inset(-4px round 6px);
         transform: none;
       }
     }
@@ -292,11 +291,11 @@
 
     @keyframes row-in {
       from {
-        opacity: 0;
+        clip-path: inset(0 0 0 100%);
         transform: translateX(48px);
       }
       to {
-        opacity: 1;
+        clip-path: inset(0 -1em 0 -1em);
         transform: none;
       }
     }

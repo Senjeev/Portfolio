@@ -9,7 +9,7 @@ const rise = (delay) => ({ animationDelay: `${delay}ms` });
 function AnimatedName({ text }) {
   let index = 0;
   return (
-    <h1 aria-label={text} className="hero-name display text-[clamp(4.25rem,15vw,12rem)]">
+    <h1 aria-label={text} className="hero-name display whitespace-nowrap text-[clamp(4.25rem,15vw,12rem)]">
       {text.split(" ").map((word, w) => (
         <Fragment key={word + w}>
           {w > 0 && " "}
