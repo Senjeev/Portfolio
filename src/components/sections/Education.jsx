@@ -7,7 +7,7 @@ export function Education() {
       <div className="grid gap-12 md:grid-cols-[minmax(0,1.3fr)_minmax(0,1fr)]">
         <div className="space-y-8">
           {education.map((item) => (
-            <article key={item.id}>
+            <article key={item.id} className="rise-in">
               <h3 className="heading text-[1.6rem]">{item.degree}</h3>
               <p className="mt-2 text-[1.05rem] font-medium">
                 {item.school}
@@ -27,8 +27,8 @@ export function Education() {
         <div>
           <h3 className="font-semibold">Certifications</h3>
           <ul className="mt-3 divide-y divide-rule border-y border-rule">
-            {certifications.map((cert) => (
-              <li key={cert.id} className="flex items-baseline justify-between gap-4 py-4">
+            {certifications.map((cert, i) => (
+              <li key={cert.id} style={{ "--i": i + 1 }} className="rise-in flex items-baseline justify-between gap-4 py-4">
                 <span className="font-medium">{cert.name}</span>
                 <span className="shrink-0 text-muted">{cert.issuer}</span>
               </li>

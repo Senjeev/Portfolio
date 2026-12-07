@@ -145,9 +145,9 @@ export function Contact() {
   return (
     <Section id="contact" title="Contact" intro="Have a role, a project or a question? Email me or send a message here.">
       <div className="grid gap-14 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)] lg:gap-12">
-        <div>
+        <div className="rise-in">
           <p className="text-muted">Email</p>
-          <a href={`mailto:${profile.email}`} className="heading link mt-1 block text-[clamp(1.3rem,2.6vw,1.75rem)] no-underline [overflow-wrap:anywhere]">
+          <a href={`mailto:${profile.email}`} className="heading link underline-draw mt-1 inline-block text-[clamp(1.3rem,2.6vw,1.75rem)] no-underline [overflow-wrap:anywhere]">
             {profile.email}
           </a>
           <div className="mt-4 flex flex-wrap gap-3">
@@ -181,7 +181,7 @@ export function Contact() {
           </ul>
         </div>
 
-        <div className="rounded-2xl border border-rule bg-surface p-6 sm:p-8">
+        <div className="rise-in rounded-2xl border border-rule bg-surface p-6 sm:p-8" style={{ "--i": 1 }}>
           <h3 className="heading text-[1.6rem]">Send a message</h3>
           <p className="mb-6 mt-1 text-muted">It goes straight to my inbox.</p>
           <ContactForm />

@@ -14,13 +14,13 @@ export function Skills() {
           const picked = group.skills.find((skill) => skill.id === selected);
           return (
             <div key={group.title} className="grid gap-3 py-5 sm:grid-cols-[10rem_minmax(0,1fr)] sm:gap-6">
-              <dt className="pt-1.5 font-semibold">{group.title}</dt>
+              <dt className="rise-in pt-1.5 font-semibold">{group.title}</dt>
               <dd>
                 <ul className="flex flex-wrap gap-2">
-                  {group.skills.map((skill) => {
+                  {group.skills.map((skill, i) => {
                     const isSelected = skill.id === selected;
                     return (
-                      <li key={skill.id}>
+                      <li key={skill.id} className="chip-in" style={{ "--i": i }}>
                         <button
                           type="button"
                           aria-pressed={isSelected}

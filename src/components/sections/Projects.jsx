@@ -11,7 +11,7 @@ function Featured() {
   const p = featuredProject;
   return (
     <article aria-labelledby="featured-title" className="grid gap-10 xl:grid-cols-[minmax(0,1fr)_minmax(0,0.95fr)] xl:gap-12">
-      <div>
+      <div className="rise-in">
         <p className="text-muted">
           Featured project, <time>{p.date}</time>
         </p>
@@ -64,7 +64,7 @@ export function Projects() {
         {projects.map((project) => (
           <li
             key={project.id}
-            className="group grid gap-4 border-b border-rule py-6 transition-colors sm:grid-cols-[minmax(0,1fr)_auto] sm:items-center sm:gap-8 sm:px-3 sm:hover:bg-surface"
+            className="row-in group grid gap-4 border-b border-rule py-6 transition-colors sm:grid-cols-[minmax(0,1fr)_auto] sm:items-center sm:gap-8 sm:px-3 sm:hover:bg-surface"
           >
             <div className="min-w-0">
               <h4 className="text-[1.3rem] font-semibold">

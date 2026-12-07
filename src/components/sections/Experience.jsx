@@ -52,10 +52,10 @@ export function Experience() {
         />
 
         {experience.map((role) => (
-          <li key={role.id} className="relative pl-9 sm:pl-12">
+          <li key={role.id} className="role-in relative pl-9 sm:pl-12">
             <span
               aria-hidden="true"
-              className={`absolute left-0 top-[0.55rem] h-[15px] w-[15px] rounded-full border-2 border-accent ${
+              className={`role-dot absolute left-0 top-[0.55rem] h-[15px] w-[15px] rounded-full border-2 border-accent ${
                 role.current ? "bg-accent" : "bg-paper"
               }`}
             />

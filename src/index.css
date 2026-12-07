@@ -41,6 +41,12 @@
     }
   }
 
+  html,
+  body {
+    /* Slide-in motion must never create a sideways scrollbar. */
+    overflow-x: clip;
+  }
+
   body {
     @apply bg-paper font-sans text-ink antialiased;
     font-size: 1.0625rem;
