@@ -45,15 +45,6 @@ export default {
         "in-out": "var(--ease-in-out)",
         spring: "var(--ease-spring)",
       },
-      keyframes: {
-        rise: {
-          from: { opacity: "0", transform: "translateY(12px)" },
-          to: { opacity: "1", transform: "none" },
-        },
-      },
-      animation: {
-        rise: "rise 700ms cubic-bezier(0.2, 0.7, 0.2, 1) both",
-      },
     },
   },
   plugins: [],
