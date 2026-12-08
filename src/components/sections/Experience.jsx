@@ -3,6 +3,7 @@ import { RichText } from "../../lib/rich-text";
 import { techLabel } from "../../lib/skills";
 import { Reveal } from "../../motion/Reveal";
 import { Section } from "../ui/Section";
+import { VaultSketch } from "./VaultSketch";
 
 export function Experience() {
   return (
@@ -50,6 +51,12 @@ export function Experience() {
               <span className="font-medium text-ink">Stack: </span>
               {role.tech.map(techLabel).join(", ")}
             </p>
+
+            {role.id === "foxsense" && (
+              <Reveal variant="scale-in" className="mt-8">
+                <VaultSketch />
+              </Reveal>
+            )}
           </Reveal>
         ))}
       </ol>

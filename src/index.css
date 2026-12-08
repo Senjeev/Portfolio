@@ -95,6 +95,13 @@
     line-height: 0.88;
   }
 
+  /* Small screens: the name fills the width on one line (about 2.9em wide). */
+  @media (max-width: 767px) {
+    .t-display {
+      font-size: clamp(4rem, 21vw, 7.5rem);
+    }
+  }
+
   .t-h2 {
     font-size: clamp(2.25rem, 4vw + 1rem, 3.5rem);
     font-variation-settings: "wdth" 85, "opsz" 48;
@@ -382,5 +389,88 @@
     transform: none;
     transition: opacity var(--dur-med) var(--ease-out), transform var(--dur-med) var(--ease-out);
     transition-delay: calc(80ms + var(--i, 0) * 40ms);
+  }
+}
+
+@layer components {
+  /* ---------- Hero portrait ---------- */
+  .hero-art {
+    --pad: 0.75rem;
+    position: relative;
+    justify-self: center;
+    /* Room for the plate's offset so it never overflows the page. */
+    padding: 0 var(--pad) var(--pad) 0;
+    width: min(78vw, 20rem, calc(52svh * 0.8 + var(--pad)));
+  }
+
+  @media (min-width: 768px) {
+    .hero-art {
+      --pad: 1.25rem;
+      justify-self: end;
+      width: min(100%, 26rem);
+    }
+  }
+
+  .hero-frame,
+  .hero-plate,
+  .hero-outline {
+    border-radius: var(--r-arch);
+  }
+
+  .hero-frame {
+    position: relative;
+    aspect-ratio: 4 / 5;
+    overflow: hidden;
+    background: rgb(var(--plate));
+    box-shadow: var(--shadow-2);
+  }
+
+  .hero-photo {
+    position: absolute;
+    inset: -5% 0;
+  }
+
+  .hero-photo picture,
+  .hero-img {
+    display: block;
+    width: 100%;
+    height: 100%;
+  }
+
+  .hero-img {
+    object-fit: cover;
+    object-position: 50% 30%;
+  }
+
+  /* The plate is the frame's size, pushed down and right by --pad. */
+  .hero-plate-scroll,
+  .hero-outline {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: calc(100% - var(--pad));
+    height: calc(100% - var(--pad));
+  }
+
+  .hero-plate-scroll {
+    translate: var(--pad) var(--pad);
+  }
+
+  .hero-plate {
+    width: 100%;
+    height: 100%;
+    background: rgb(var(--plate));
+  }
+
+  .hero-outline {
+    display: none;
+    border: 1px solid rgb(var(--rule));
+    translate: -0.75rem -0.75rem;
+  }
+
+  @media (min-width: 1024px) {
+    .hero-outline {
+      display: block;
+    }
   }
 }

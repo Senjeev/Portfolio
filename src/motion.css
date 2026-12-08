@@ -249,25 +249,123 @@ html.motion [data-reveal].is-in .role-dot {
   }
 }
 
-/* ---------- Legacy hero motion (replaced in the hero phase) ---------- */
-.name-letter {
-  display: inline-block;
+/* ---------- Hero entrance (CSS only, gated by html.motion) ---------- */
+html.motion .site-header {
+  animation: fade-in 300ms var(--ease-out) backwards;
 }
 
-@media (prefers-reduced-motion: no-preference) {
-  .name-letter {
-    animation: letter-rise 900ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
-    animation-delay: calc(var(--i) * 45ms);
-  }
+html.motion .hero-plate {
+  animation: plate-in 700ms var(--ease-out) 60ms backwards;
+}
 
-  @keyframes letter-rise {
-    from {
-      transform: translateY(0.55em) rotate(4deg);
-      opacity: 0;
+html.motion .hero-frame {
+  animation: frame-in var(--dur-hero) var(--ease-out) 120ms backwards;
+}
+
+html.motion .hero-img {
+  animation: img-settle 1100ms var(--ease-out) 120ms backwards;
+}
+
+html.motion .hero-in {
+  animation: hero-in 500ms var(--ease-out) var(--d, 0ms) backwards;
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes plate-in {
+  from {
+    opacity: 0;
+    scale: 0.94;
+  }
+}
+
+@keyframes frame-in {
+  from {
+    clip-path: inset(100% 0 0 0);
+  }
+}
+
+@keyframes img-settle {
+  from {
+    scale: 1.12;
+  }
+}
+
+@keyframes hero-in {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+}
+
+/* ---------- Pointer-driven movement (set by useMagnetic) ---------- */
+.magnetic-inner {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  translate: var(--mx, 0px) var(--my, 0px);
+  transition: translate 500ms var(--ease-spring);
+}
+
+[data-magnetic-active] .magnetic-inner {
+  transition: translate 90ms linear;
+}
+
+.hero-plate {
+  translate: var(--px, 0px) var(--py, 0px);
+  transition: translate 600ms var(--ease-spring);
+}
+
+/* ---------- Hero scroll parallax: desktop, scroll timelines only ---------- */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) and (min-width: 64rem) {
+    .hero {
+      view-timeline: --hero block;
     }
-    to {
-      transform: none;
-      opacity: 1;
+
+    .hero-plate-scroll,
+    .hero-photo,
+    .hero-copy {
+      animation-timeline: --hero;
+      animation-range: exit 0% exit 100%;
+      animation-fill-mode: both;
+      animation-timing-function: linear;
+    }
+
+    .hero-plate-scroll {
+      animation-name: plate-drift;
+    }
+
+    .hero-photo {
+      animation-name: photo-drift;
+    }
+
+    .hero-copy {
+      animation-name: copy-drift;
+    }
+
+    @keyframes plate-drift {
+      to {
+        transform: translateY(-48px);
+      }
+    }
+
+    @keyframes photo-drift {
+      to {
+        transform: translateY(-4%);
+      }
+    }
+
+    @keyframes copy-drift {
+      to {
+        transform: translateY(-24px);
+        opacity: 0.2;
+      }
     }
   }
 }

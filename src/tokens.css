@@ -32,7 +32,7 @@
   --r-sm: 6px;
   --r-md: 10px;
   --r-lg: 18px;
-  --r-arch: 999px 999px 22px 22px / 50% 50% 22px 22px;
+  --r-arch: 50% 50% 22px 22px / 40% 40% 22px 22px; /* semicircle top on a 4:5 frame */
   --shadow-1: 0 1px 2px rgb(var(--ink) / 0.06), 0 2px 8px -2px rgb(var(--ink) / 0.08);
   --shadow-2: 0 18px 40px -24px rgb(var(--ink) / 0.35);
 

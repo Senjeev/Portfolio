@@ -10,6 +10,10 @@
   [data-reveal] *,
   .split-char,
   .split-word,
+  .split-unit,
+  .diagram .d-node,
+  .diagram .d-wire,
+  .spine-fill,
   .hero *,
   .scroll-progress {
     opacity: 1 !important;
@@ -18,6 +22,10 @@
     animation: none !important;
     transition: none !important;
     filter: none !important;
+  }
+
+  .diagram .d-wire {
+    stroke-dashoffset: 0 !important;
   }
 
   header[role="banner"],

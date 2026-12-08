@@ -1,10 +1,13 @@
 import { Fragment, useEffect, useRef } from "react";
 import { observe } from "./revealObserver";
 
+const HEADINGS = new Set(["h1", "h2", "h3", "h4", "h5", "h6"]);
+
 /**
  * Text split into masked words or characters that rise into place.
- * The element carries the full text as its accessible name; the split
- * copy is aria-hidden.
+ * Headings carry the full text as their accessible name (aria-label); other
+ * elements get a visually hidden copy, since aria-label is not allowed on
+ * paragraphs. The split copy itself is aria-hidden.
  *
  * trigger="load": plays from CSS on first paint (hero).
  * trigger="view": plays once when the element scrolls into view.
@@ -23,12 +26,21 @@ export function SplitText({
 
   useEffect(() => (trigger === "view" ? observe(ref.current) : undefined), [trigger]);
 
+  const isHeading = typeof Tag === "string" && HEADINGS.has(Tag);
   let unit = 0;
   const style = { "--start": `${startDelay}ms` };
   if (stagger) style["--step"] = `${stagger}ms`;
 
   return (
-    <Tag ref={ref} aria-label={text} data-split={trigger} className={`split ${className}`.trim()} style={style} {...rest}>
+    <Tag
+      ref={ref}
+      {...(isHeading ? { "aria-label": text } : {})}
+      data-split={trigger}
+      className={`split ${className}`.trim()}
+      style={style}
+      {...rest}
+    >
+      {!isHeading && <span className="sr-only">{text}</span>}
       <span aria-hidden="true">
         {text.split(" ").map((word, w) => (
           <Fragment key={`${word}-${w}`}>
