@@ -89,11 +89,12 @@ export function Header() {
           <button
             type="button"
             onClick={toggle}
-            className="icon-btn"
+            className="icon-btn theme-toggle"
             aria-label={isDark ? "Switch to light theme" : "Switch to dark theme"}
             title={isDark ? "Light theme" : "Dark theme"}
           >
-            {isDark ? <FiSun size={19} /> : <FiMoon size={19} />}
+            <FiMoon size={19} className="icon-moon" aria-hidden="true" />
+            <FiSun size={19} className="icon-sun" aria-hidden="true" />
           </button>
           <a href={profile.resume} download className="btn-quiet ml-1 hidden min-h-[2.5rem] px-4 lg:inline-flex">
             Resume

@@ -27,11 +27,14 @@ function readClock() {
 
 export function VaultSketch() {
   const reducedMotion = usePrefersReducedMotion();
-  const [clock, setClock] = useState(readClock);
+  // null until mounted: the prerendered HTML and first client render must match.
+  const [clock, setClock] = useState(null);
   const [copied, setCopied] = useState(false);
-  const code = demoCode(clock.window);
+  const code = clock ? demoCode(clock.window) : null;
+  const left = clock?.left ?? PERIOD;
 
   useEffect(() => {
+    setClock(readClock());
     const timer = setInterval(() => setClock(readClock()), 1000);
     return () => clearInterval(timer);
   }, []);
@@ -43,6 +46,7 @@ export function VaultSketch() {
   }, [copied]);
 
   const copyCode = async () => {
+    if (!code) return;
     setCopied((await copyText(code)) === "copied");
   };
 
@@ -90,19 +94,20 @@ export function VaultSketch() {
               strokeLinecap="round"
               className="stroke-accent"
               strokeDasharray={RING}
-              strokeDashoffset={RING * (1 - clock.left / PERIOD)}
-              style={{ transition: reducedMotion || clock.left === PERIOD ? "none" : "stroke-dashoffset 1s linear" }}
+              strokeDashoffset={RING * (1 - left / PERIOD)}
+              style={{ transition: reducedMotion || left === PERIOD ? "none" : "stroke-dashoffset 1s linear" }}
             />
           </svg>
           <div className="min-w-0 flex-1">
-            <p className="text-sm text-muted">One-time code, {clock.left}s left</p>
+            <p className="text-sm text-muted">One-time code, {left}s left</p>
             <p className="text-[1.6rem] font-semibold tabular-nums tracking-[0.12em]" aria-live="off">
-              {code.slice(0, 3)} {code.slice(3)}
+              {code ? `${code.slice(0, 3)} ${code.slice(3)}` : "––– –––"}
             </p>
           </div>
           <button
             type="button"
             onClick={copyCode}
+            disabled={!code}
             className="icon-btn"
             aria-label={copied ? "Code copied" : "Copy demo code"}
           >

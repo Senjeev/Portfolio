@@ -46,7 +46,7 @@ export function Footer() {
         </ul>
       </div>
       <p className="page-x mt-10 text-sm text-muted">
-        © {new Date().getFullYear()} {profile.name}. Built with React, Vite and Tailwind CSS.
+        © <span suppressHydrationWarning>{new Date().getFullYear()}</span> {profile.name}. Built with React, Vite and Tailwind CSS.
       </p>
     </footer>
   );

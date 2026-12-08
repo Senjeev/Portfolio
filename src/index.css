@@ -230,6 +230,12 @@
   }
 }
 
+/* Both theme icons are always rendered so the first paint is right before hydration. */
+:root:not([data-theme="dark"]) .icon-sun,
+:root[data-theme="dark"] .icon-moon {
+  display: none;
+}
+
 /* Temporary aliases until every component uses the .t-* roles. */
 .display {
   font-variation-settings: "wdth" 75, "opsz" 96;
