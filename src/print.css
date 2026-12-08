@@ -51,5 +51,10 @@
 
   .disclosure-panel {
     grid-template-rows: 1fr !important;
+    visibility: visible !important;
+  }
+
+  .disclosure-toggle {
+    display: none !important;
   }
 }
