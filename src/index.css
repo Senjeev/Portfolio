@@ -670,7 +670,7 @@
   }
 
   .project-dialog::backdrop {
-    background: rgb(var(--ink) / 0.4);
+    background: rgb(var(--scrim) / var(--scrim-a));
     backdrop-filter: blur(3px);
     opacity: 0;
     transition: opacity var(--dur-short) var(--ease-in), overlay var(--dur-short) allow-discrete,

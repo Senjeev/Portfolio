@@ -19,6 +19,8 @@
   --on-accent: 255 255 255; /* #FFFFFF text on primary */
   --accent-soft: 213 230 211; /* #D5E6D3 chips, selected states */
   --plate: 182 205 185; /* #B6CDB9 sage backing shape behind the photo */
+  --scrim: 32 40 32; /* dialog backdrop */
+  --scrim-a: 0.4;
   --ok: 31 107 69; /* #1F6B45 */
   --danger: 179 38 30; /* #B3261E */
 
@@ -72,6 +74,8 @@
   --plate: 35 64 52; /* #234034 */
   --ok: 124 211 160; /* #7CD3A0 */
   --danger: 255 138 128; /* #FF8A80 */
+  --scrim: 0 0 0;
+  --scrim-a: 0.62;
   --shadow-1: 0 0 0 1px rgb(var(--rule));
   --shadow-2: 0 0 0 1px rgb(var(--rule));
   color-scheme: dark;
