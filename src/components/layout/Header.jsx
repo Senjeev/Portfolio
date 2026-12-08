@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import { FiMenu, FiMoon, FiSun, FiX } from "react-icons/fi";
 import { navItems, profile } from "../../data/profile";
 import { useActiveSection } from "../../hooks/useActiveSection";
+import { useScrolledPast } from "../../hooks/useScrolledPast";
 import { useTheme } from "../../hooks/useTheme";
 
 const sectionIds = navItems.map((item) => item.id);
@@ -10,16 +11,9 @@ export function Header() {
   const active = useActiveSection(sectionIds);
   const { theme, toggle } = useTheme();
   const [menuOpen, setMenuOpen] = useState(false);
-  const [scrolled, setScrolled] = useState(false);
+  const scrolled = useScrolledPast("1px");
   const menuRef = useRef(null);
   const menuButtonRef = useRef(null);
-
-  useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 8);
-    onScroll();
-    window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
-  }, []);
 
   useEffect(() => {
     if (!menuOpen) return undefined;
@@ -43,6 +37,7 @@ export function Header() {
 
   return (
     <header
+      role="banner"
       className={`fixed inset-x-0 top-0 z-40 border-b bg-paper/85 backdrop-blur-md transition-colors ${
         scrolled || menuOpen ? "border-rule" : "border-transparent"
       }`}

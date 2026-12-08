@@ -1,3 +1,4 @@
+import { useEffect } from "react";
 import { Header } from "./components/layout/Header";
 import { Footer } from "./components/layout/Footer";
 import { BackToTop } from "./components/layout/BackToTop";
@@ -10,6 +11,11 @@ import { Education } from "./components/sections/Education";
 import { Contact } from "./components/sections/Contact";
 
 function App() {
+  // The app is running: cancel the inline script's reveal-all safety timer.
+  useEffect(() => {
+    clearTimeout(window.__revealTimer);
+  }, []);
+
   return (
     <>
       <Header />

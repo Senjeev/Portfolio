@@ -40,16 +40,38 @@
 
 
     <script>
-      // Apply the saved or system theme before first paint to avoid a flash.
       (function () {
+        var root = document.documentElement;
+        var match = window.matchMedia ? window.matchMedia.bind(window) : null;
+
+        // Apply the saved or system theme before first paint to avoid a flash.
         var theme;
         try {
           theme = localStorage.getItem("theme");
         } catch (e) {}
         if (theme !== "dark" && theme !== "light") {
-          theme = window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+          theme = match && match("(prefers-color-scheme: dark)").matches ? "dark" : "light";
         }
-        document.documentElement.dataset.theme = theme;
+        root.dataset.theme = theme;
+
+        // Content is visible by default. Reveal animations (html.motion) start
+        // only for visitors without a reduced-motion preference, never in print.
+        if (match) {
+          var calm = match("(prefers-reduced-motion: no-preference)");
+          var sync = function () {
+            root.classList.toggle("motion", calm.matches && !match("print").matches);
+          };
+          sync();
+          if (calm.addEventListener) calm.addEventListener("change", sync);
+        }
+        window.addEventListener("beforeprint", function () {
+          root.classList.add("reveal-all");
+        });
+        // Safety net: if the app has not started within 2.5s, show everything.
+        // The app clears this timer when it mounts.
+        window.__revealTimer = setTimeout(function () {
+          root.classList.add("reveal-all");
+        }, 2500);
       })();
     </script>
 

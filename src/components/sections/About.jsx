@@ -1,5 +1,6 @@
 import { profile } from "../../data/profile";
 import { education } from "../../data/education";
+import { Reveal } from "../../motion/Reveal";
 import { Section } from "../ui/Section";
 import photo480 from "../../assets/profile-480.webp";
 import photo800 from "../../assets/profile-800.webp";
@@ -19,12 +20,13 @@ export function About() {
       <div className="grid gap-10 md:grid-cols-[minmax(0,1fr)_15rem] md:gap-12">
         <div className="max-w-prose space-y-5 text-[1.1rem] leading-[1.7]">
           {profile.about.map((paragraph, i) => (
-            <p key={paragraph.slice(0, 24)} className="rise-in" style={{ "--i": i }}>
+            <Reveal as="p" key={paragraph.slice(0, 24)} index={i}>
               {paragraph}
-            </p>
+            </Reveal>
           ))}
         </div>
 
+        <Reveal variant="mask" className="order-first md:order-none">
         <img
           src={photo480}
           srcSet={`${photo480} 480w, ${photo800} 800w`}
@@ -34,16 +36,17 @@ export function About() {
           loading="lazy"
           decoding="async"
           alt="Senjeev smiling, wearing a white t-shirt"
-          className="photo-reveal order-first aspect-[4/5] w-48 rounded-xl object-cover sm:w-56 md:order-none md:w-full"
+          className="aspect-[4/5] w-48 rounded-xl object-cover sm:w-56 md:w-full"
         />
+        </Reveal>
       </div>
 
       <dl className="mt-12 grid gap-px overflow-hidden rounded-xl border border-rule bg-rule sm:grid-cols-2">
         {facts.map(({ term, detail }, i) => (
-          <div key={term} className="rise-in bg-paper px-5 py-4" style={{ "--i": i }}>
+          <Reveal key={term} index={i} variant="scale-in" className="bg-paper px-5 py-4">
             <dt className="text-sm text-muted">{term}</dt>
             <dd className="mt-1 font-medium">{detail}</dd>
-          </div>
+          </Reveal>
         ))}
       </dl>
     </Section>

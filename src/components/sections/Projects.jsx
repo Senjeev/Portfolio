@@ -3,6 +3,7 @@ import { FiExternalLink, FiGithub } from "react-icons/fi";
 import { featuredProject, projects } from "../../data/projects";
 import { RichText } from "../../lib/rich-text";
 import { techLabel } from "../../lib/skills";
+import { Reveal } from "../../motion/Reveal";
 import { Section } from "../ui/Section";
 import { ArchitectureDiagram } from "./ArchitectureDiagram";
 import { ProjectDialog } from "./ProjectDialog";
@@ -11,7 +12,7 @@ function Featured() {
   const p = featuredProject;
   return (
     <article aria-labelledby="featured-title" className="grid gap-10 xl:grid-cols-[minmax(0,1fr)_minmax(0,0.95fr)] xl:gap-12">
-      <div className="rise-in">
+      <Reveal>
         <p className="text-muted">
           Featured project, <time>{p.date}</time>
         </p>
@@ -46,7 +47,7 @@ function Featured() {
             <FiGithub aria-hidden="true" /> View code
           </a>
         </div>
-      </div>
+      </Reveal>
       <ArchitectureDiagram />
     </article>
   );
@@ -61,10 +62,12 @@ export function Projects() {
 
       <h3 className="heading mt-20 text-[1.6rem]">More projects</h3>
       <ul className="mt-5 border-t border-rule">
-        {projects.map((project) => (
-          <li
+        {projects.map((project, index) => (
+          <Reveal
+            as="li"
             key={project.id}
-            className="row-in group grid gap-4 border-b border-rule py-6 transition-colors sm:grid-cols-[minmax(0,1fr)_auto] sm:items-center sm:gap-8 sm:px-3 sm:hover:bg-surface"
+            index={index}
+            className="group grid gap-4 border-b border-rule py-6 transition-colors sm:grid-cols-[minmax(0,1fr)_auto] sm:items-center sm:gap-8 sm:px-3 sm:hover:bg-surface"
           >
             <div className="min-w-0">
               <h4 className="text-[1.3rem] font-semibold">
@@ -89,7 +92,7 @@ export function Projects() {
                 <FiGithub size={20} />
               </a>
             </div>
-          </li>
+          </Reveal>
         ))}
       </ul>
 

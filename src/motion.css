@@ -1,44 +1,152 @@
 /*
- * Scroll-driven motion.
+ * Motion.
  *
- * Reveals use masks (clip-path) rather than fading, so text keeps full
- * contrast at every frame.
+ * Content is visible by default. The inline script in index.html adds
+ * `html.motion` only when the visitor has not asked for reduced motion and the
+ * page is not being printed, and only then do reveal-once elements start
+ * hidden. `html.reveal-all` (safety timer, print) overrides that. Elements are
+ * revealed once, by one shared IntersectionObserver adding `.is-in`.
  *
- * Every effect here runs on CSS scroll timelines (animation-timeline), so it
- * is tied to scroll position, runs off the main thread and needs no library.
- * All of it sits behind two guards: the browser must support scroll timelines
- * and the visitor must not have asked for reduced motion. Without either, the
- * page renders fully, just without the movement.
+ * Only transform, opacity and clip-path animate. Scroll-linked motion
+ * (progress bar, experience spine, hero parallax, diagram) uses CSS scroll
+ * timelines, so it costs no JavaScript and falls back to a static end state.
  */
 
-/* Hidden unless scroll timelines drive it (see below). */
-.scroll-progress {
-  transform: scaleX(0);
+/* ---------- Reveal once: hidden start states ---------- */
+html.motion:not(.reveal-all) [data-reveal]:not(.is-in) {
+  opacity: 0;
 }
 
-/* ---------- Hero intro: letters of the name rise in one by one ---------- */
-.name-letter {
+html.motion:not(.reveal-all) [data-reveal="mask"]:not(.is-in) {
+  opacity: 1;
+  clip-path: inset(0 0 100% 0);
+}
+
+/* ---------- Reveal once: the animation, played when `.is-in` arrives ---------- */
+html.motion [data-reveal].is-in {
+  animation: var(--reveal, reveal-rise) var(--dur-long) var(--ease-out) backwards;
+  animation-delay: calc(var(--i, 0) * var(--stagger) + var(--delay, 0ms));
+}
+
+html.motion [data-reveal="rise"] {
+  --reveal: reveal-rise;
+}
+html.motion [data-reveal="fade"] {
+  --reveal: reveal-fade;
+}
+html.motion [data-reveal="mask"] {
+  --reveal: reveal-mask;
+}
+html.motion [data-reveal="slide-x"] {
+  --reveal: reveal-slide-x;
+}
+html.motion [data-reveal="scale-in"] {
+  --reveal: reveal-scale-in;
+}
+
+@keyframes reveal-rise {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+}
+@keyframes reveal-fade {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes reveal-mask {
+  from {
+    clip-path: inset(0 0 100% 0);
+    transform: translateY(16px);
+  }
+  to {
+    clip-path: inset(-1rem);
+  }
+}
+@keyframes reveal-slide-x {
+  from {
+    opacity: 0;
+    transform: translateX(-24px);
+  }
+}
+@keyframes reveal-scale-in {
+  from {
+    opacity: 0;
+    transform: scale(0.96);
+  }
+}
+
+/* ---------- Split text: words or characters rise through a mask ---------- */
+.split-word {
+  display: inline-block;
+  white-space: nowrap;
+}
+
+.split-mask {
+  display: inline-block;
+  overflow: clip;
+  vertical-align: top;
+  padding: 0.14em 0.03em;
+  margin: -0.14em -0.03em;
+}
+
+.split-unit {
   display: inline-block;
 }
 
-@media (prefers-reduced-motion: no-preference) {
-  .name-letter {
-    animation: letter-rise 900ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
-    animation-delay: calc(var(--i) * 45ms);
-  }
+html.motion:not(.reveal-all) [data-split="view"]:not(.is-in) .split-unit {
+  transform: translateY(110%);
+}
 
-  @keyframes letter-rise {
-    from {
-      transform: translateY(0.55em) rotate(4deg);
-      opacity: 0;
-      filter: blur(8px);
-    }
-    to {
-      transform: none;
-      opacity: 1;
-      filter: none;
-    }
+html.motion [data-split="view"].is-in .split-unit,
+html.motion [data-split="load"] .split-unit {
+  animation: split-up var(--dur-long) var(--ease-out) backwards;
+  animation-delay: calc(var(--start, 0ms) + var(--i, 0) * var(--step, var(--stagger)));
+}
+
+@keyframes split-up {
+  from {
+    transform: translateY(110%);
   }
+}
+
+/* Draw an underline under the email once its container is revealed. */
+.underline-draw {
+  background-image: linear-gradient(rgb(var(--accent)), rgb(var(--accent)));
+  background-repeat: no-repeat;
+  background-position: 0 100%;
+  background-size: 100% 2px;
+}
+
+html.motion:not(.reveal-all) [data-reveal]:not(.is-in) .underline-draw {
+  background-size: 0% 2px;
+}
+
+html.motion [data-reveal].is-in .underline-draw {
+  animation: underline-draw 900ms var(--ease-out) 350ms backwards;
+}
+
+@keyframes underline-draw {
+  from {
+    background-size: 0% 2px;
+  }
+}
+
+/* Experience role dot pops when its role is revealed. */
+html.motion [data-reveal].is-in .role-dot {
+  animation: dot-pop var(--dur-med) var(--ease-spring) calc(var(--i, 0) * var(--stagger) + 200ms) backwards;
+}
+
+@keyframes dot-pop {
+  from {
+    transform: scale(0.3);
+  }
+}
+
+/* ---------- Reading progress bar under the header ---------- */
+.scroll-progress {
+  transform: scaleX(0);
 }
 
 /* ---------- Theme switch: circular reveal from the toggle button ---------- */
@@ -50,7 +158,7 @@
 
 @media (prefers-reduced-motion: no-preference) {
   ::view-transition-new(root) {
-    animation: theme-reveal 650ms cubic-bezier(0.65, 0, 0.35, 1);
+    animation: theme-reveal 650ms var(--ease-in-out);
   }
 
   @keyframes theme-reveal {
@@ -63,9 +171,13 @@
   }
 }
 
+/* ---------- Experience spine: static full line unless scroll timelines run ---------- */
+.spine-fill {
+  transform-origin: top;
+}
+
 @supports (animation-timeline: view()) {
   @media (prefers-reduced-motion: no-preference) {
-    /* ---------- Reading progress bar under the header ---------- */
     .scroll-progress {
       animation: grow-x linear both;
       animation-timeline: scroll(root block);
@@ -80,169 +192,22 @@
       }
     }
 
-    /* ---------- Hero: drifts away in layers as you scroll past ---------- */
-    .hero {
-      view-timeline: --hero block;
-    }
-
-    .hero-name,
-    .hero-copy,
-    .hero-sketch {
-      animation-timeline: --hero;
-      animation-range: exit 0% exit 100%;
-      animation-fill-mode: both;
-      animation-timing-function: linear;
-    }
-
-    .hero-name {
-      animation-name: hero-name-out;
-      transform-origin: left bottom;
-    }
-
-    .hero-copy {
-      animation-name: hero-copy-out;
-    }
-
-    .hero-sketch {
-      animation-name: hero-sketch-out;
-    }
-
-    @keyframes hero-name-out {
-      to {
-        transform: translateY(-18%) scale(0.92);
-        opacity: 0.15;
-        letter-spacing: 0.02em;
-      }
-    }
-
-    @keyframes hero-copy-out {
-      to {
-        transform: translateY(-40px);
-        opacity: 0;
-      }
-    }
-
-    @keyframes hero-sketch-out {
-      to {
-        transform: translateY(-90px) rotate(-3deg) scale(0.94);
-        opacity: 0;
-      }
-    }
-
-    /* ---------- Section headings wipe in from the left ---------- */
-    .heading-reveal {
-      animation: wipe-in linear both;
+    .spine-fill {
+      animation: spine-grow linear both;
       animation-timeline: view();
-      animation-range: entry 10% cover 30%;
+      animation-range: cover 45vh cover calc(100% - 55vh);
     }
 
-    @keyframes wipe-in {
+    @keyframes spine-grow {
       from {
-        clip-path: inset(0 100% 0 0);
-        transform: translateX(-24px);
+        transform: scaleY(0);
       }
       to {
-        clip-path: inset(0 -1em 0 0);
-        transform: none;
+        transform: scaleY(1);
       }
     }
 
-    /* ---------- Generic rise, staggered with --i ---------- */
-    .rise-in {
-      animation: rise-in linear both;
-      animation-timeline: view();
-      animation-range: entry calc(var(--i, 0) * 8%) entry calc(80% + var(--i, 0) * 8%);
-    }
-
-    @keyframes rise-in {
-      from {
-        clip-path: inset(0 0 100% 0);
-        transform: translateY(36px);
-      }
-      to {
-        clip-path: inset(-0.5em -0.5em -0.5em -0.5em);
-        transform: none;
-      }
-    }
-
-    /* ---------- About photo unveils from a slit ---------- */
-    .photo-reveal {
-      animation: photo-reveal linear both;
-      animation-timeline: view();
-      animation-range: entry 0% cover 45%;
-    }
-
-    @keyframes photo-reveal {
-      from {
-        clip-path: inset(42% 0 42% 0 round 12px);
-        transform: scale(1.18);
-        filter: saturate(0.2);
-      }
-      to {
-        clip-path: inset(0 0 0 0 round 12px);
-        transform: none;
-        filter: none;
-      }
-    }
-
-    /* ---------- Experience: each role slides in, its dot lights up ---------- */
-    .role-in {
-      animation: role-in linear both;
-      animation-timeline: view();
-      animation-range: entry 0% cover 30%;
-    }
-
-    @keyframes role-in {
-      from {
-        clip-path: inset(0 100% 0 0);
-        transform: translateX(-32px);
-      }
-      to {
-        clip-path: inset(-1em -1em -1em -3em);
-        transform: none;
-      }
-    }
-
-    .role-dot {
-      animation: dot-on linear both;
-      animation-timeline: view();
-      animation-range: cover 20% cover 45%;
-    }
-
-    @keyframes dot-on {
-      0% {
-        transform: scale(0.3);
-        box-shadow: 0 0 0 0 rgb(var(--accent) / 0);
-      }
-      70% {
-        transform: scale(1.35);
-        box-shadow: 0 0 0 10px rgb(var(--accent) / 0.18);
-      }
-      100% {
-        transform: scale(1);
-        box-shadow: 0 0 0 5px rgb(var(--accent) / 0.14);
-      }
-    }
-
-    /* ---------- Skills: chips cascade in, row by row ---------- */
-    .chip-in {
-      animation: chip-in linear both;
-      animation-timeline: view();
-      animation-range: entry calc(var(--i, 0) * 7%) entry calc(70% + var(--i, 0) * 5%);
-    }
-
-    @keyframes chip-in {
-      from {
-        clip-path: inset(100% 0 0 0 round 6px);
-        transform: translateY(18px) scale(0.85);
-      }
-      to {
-        clip-path: inset(-4px round 6px);
-        transform: none;
-      }
-    }
-
-    /* ---------- Projects: the diagram builds itself ---------- */
+    /* ---------- Projects: the architecture diagram builds itself ---------- */
     .diagram {
       view-timeline: --diagram block;
     }
@@ -281,40 +246,28 @@
         stroke-dashoffset: 0;
       }
     }
+  }
+}
 
-    /* Project rows slide in from the right, one after another. */
-    .row-in {
-      animation: row-in linear both;
-      animation-timeline: view();
-      animation-range: entry 0% cover 25%;
+/* ---------- Legacy hero motion (replaced in the hero phase) ---------- */
+.name-letter {
+  display: inline-block;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .name-letter {
+    animation: letter-rise 900ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
+    animation-delay: calc(var(--i) * 45ms);
+  }
+
+  @keyframes letter-rise {
+    from {
+      transform: translateY(0.55em) rotate(4deg);
+      opacity: 0;
     }
-
-    @keyframes row-in {
-      from {
-        clip-path: inset(0 0 0 100%);
-        transform: translateX(48px);
-      }
-      to {
-        clip-path: inset(0 -1em 0 -1em);
-        transform: none;
-      }
-    }
-
-    /* ---------- Contact: underline draws under the email ---------- */
-    .underline-draw {
-      background-image: linear-gradient(rgb(var(--accent)), rgb(var(--accent)));
-      background-repeat: no-repeat;
-      background-position: 0 100%;
-      background-size: 0% 2px;
-      animation: underline-draw linear both;
-      animation-timeline: view();
-      animation-range: entry 40% cover 40%;
-    }
-
-    @keyframes underline-draw {
-      to {
-        background-size: 100% 2px;
-      }
+    to {
+      transform: none;
+      opacity: 1;
     }
   }
 }

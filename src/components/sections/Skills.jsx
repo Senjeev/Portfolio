@@ -1,6 +1,7 @@
 import { useMemo, useState } from "react";
 import { skillGroups } from "../../data/skills";
 import { buildSkillUsage, describeUsage } from "../../lib/skills";
+import { Reveal } from "../../motion/Reveal";
 import { Section } from "../ui/Section";
 
 export function Skills() {
@@ -14,13 +15,13 @@ export function Skills() {
           const picked = group.skills.find((skill) => skill.id === selected);
           return (
             <div key={group.title} className="grid gap-3 py-5 sm:grid-cols-[10rem_minmax(0,1fr)] sm:gap-6">
-              <dt className="rise-in pt-1.5 font-semibold">{group.title}</dt>
+              <Reveal as="dt" className="pt-1.5 font-semibold">{group.title}</Reveal>
               <dd>
                 <ul className="flex flex-wrap gap-2">
                   {group.skills.map((skill, i) => {
                     const isSelected = skill.id === selected;
                     return (
-                      <li key={skill.id} className="chip-in" style={{ "--i": i }}>
+                      <Reveal as="li" key={skill.id} index={i} variant="scale-in">
                         <button
                           type="button"
                           aria-pressed={isSelected}
@@ -33,7 +34,7 @@ export function Skills() {
                         >
                           {skill.name}
                         </button>
-                      </li>
+                      </Reveal>
                     );
                   })}
                 </ul>

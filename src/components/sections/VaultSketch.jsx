@@ -65,11 +65,10 @@ export function VaultSketch() {
         </div>
 
         <ul className="divide-y divide-rule" aria-label="Example saved logins">
-          {entries.map((entry, index) => (
+          {entries.map((entry) => (
             <li
               key={entry.site}
-              className="flex animate-rise items-center justify-between gap-3 px-5 py-3"
-              style={{ animationDelay: `${450 + index * 120}ms` }}
+              className="flex items-center justify-between gap-3 px-5 py-3"
             >
               <span className="min-w-0">
                 <span className="block truncate text-[0.95rem] font-medium">{entry.site}</span>

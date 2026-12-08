@@ -3,6 +3,7 @@ import { FiCheck, FiCopy, FiDownload, FiGithub, FiLinkedin, FiMapPin, FiPhone } 
 import { profile } from "../../data/profile";
 import { copyText } from "../../lib/clipboard";
 import { sendContact, validateContact } from "../../lib/contact";
+import { Reveal } from "../../motion/Reveal";
 import { Section } from "../ui/Section";
 
 const emptyForm = { name: "", email: "", message: "" };
@@ -158,7 +159,7 @@ export function Contact() {
   return (
     <Section id="contact" title="Contact" intro="Have a role, a project or a question? Email me or send a message here.">
       <div className="grid gap-14 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)] lg:gap-12">
-        <div className="rise-in">
+        <Reveal>
           <p className="text-muted">Email</p>
           <a ref={emailRef} href={`mailto:${profile.email}`} className="heading link underline-draw mt-1 inline-block text-[clamp(1.3rem,2.6vw,1.75rem)] no-underline [overflow-wrap:anywhere]">
             {profile.email}
@@ -193,13 +194,13 @@ export function Contact() {
               </li>
             ))}
           </ul>
-        </div>
+        </Reveal>
 
-        <div className="rise-in rounded-2xl border border-rule bg-surface p-6 sm:p-8" style={{ "--i": 1 }}>
+        <Reveal index={1} className="rounded-2xl border border-rule bg-surface p-6 sm:p-8">
           <h3 className="heading text-[1.6rem]">Send a message</h3>
           <p className="mb-6 mt-1 text-muted">It goes straight to my inbox.</p>
           <ContactForm />
-        </div>
+        </Reveal>
       </div>
     </Section>
   );

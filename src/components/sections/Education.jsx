@@ -1,4 +1,5 @@
 import { certifications, education } from "../../data/education";
+import { Reveal } from "../../motion/Reveal";
 import { Section } from "../ui/Section";
 
 export function Education() {
@@ -7,7 +8,7 @@ export function Education() {
       <div className="grid gap-12 md:grid-cols-[minmax(0,1.3fr)_minmax(0,1fr)]">
         <div className="space-y-8">
           {education.map((item) => (
-            <article key={item.id} className="rise-in">
+            <Reveal as="article" key={item.id} variant="scale-in">
               <h3 className="heading text-[1.6rem]">{item.degree}</h3>
               <p className="mt-2 text-[1.05rem] font-medium">
                 {item.school}
@@ -20,7 +21,7 @@ export function Education() {
                 <span className="heading text-[1.5rem]">{item.grade}</span>
                 <span className="text-muted">out of {item.gradeScale} CGPA</span>
               </p>
-            </article>
+            </Reveal>
           ))}
         </div>
 
@@ -28,10 +29,10 @@ export function Education() {
           <h3 className="font-semibold">Certifications</h3>
           <ul className="mt-3 divide-y divide-rule border-y border-rule">
             {certifications.map((cert, i) => (
-              <li key={cert.id} style={{ "--i": i + 1 }} className="rise-in flex items-baseline justify-between gap-4 py-4">
+              <Reveal as="li" key={cert.id} index={i + 1} className="flex items-baseline justify-between gap-4 py-4">
                 <span className="font-medium">{cert.name}</span>
                 <span className="shrink-0 text-muted">{cert.issuer}</span>
-              </li>
+              </Reveal>
             ))}
           </ul>
         </div>

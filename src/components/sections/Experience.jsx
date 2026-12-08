@@ -1,58 +1,18 @@
-import { useEffect, useRef } from "react";
 import { experience } from "../../data/experience";
 import { RichText } from "../../lib/rich-text";
 import { techLabel } from "../../lib/skills";
-import { usePrefersReducedMotion } from "../../hooks/usePrefersReducedMotion";
+import { Reveal } from "../../motion/Reveal";
 import { Section } from "../ui/Section";
 
-/** Fills the timeline line as the reader scrolls through it. */
-function useTimelineProgress(ref, disabled) {
-  useEffect(() => {
-    const list = ref.current;
-    if (!list) return undefined;
-    if (disabled) {
-      list.style.setProperty("--progress", "1");
-      return undefined;
-    }
-    let frame = 0;
-    const update = () => {
-      frame = 0;
-      const rect = list.getBoundingClientRect();
-      const reading = window.innerHeight * 0.55;
-      const ratio = Math.min(1, Math.max(0, (reading - rect.top) / rect.height));
-      list.style.setProperty("--progress", ratio.toFixed(3));
-    };
-    const onScroll = () => {
-      if (!frame) frame = requestAnimationFrame(update);
-    };
-    update();
-    window.addEventListener("scroll", onScroll, { passive: true });
-    window.addEventListener("resize", onScroll);
-    return () => {
-      cancelAnimationFrame(frame);
-      window.removeEventListener("scroll", onScroll);
-      window.removeEventListener("resize", onScroll);
-    };
-  }, [ref, disabled]);
-}
-
 export function Experience() {
-  const listRef = useRef(null);
-  const reducedMotion = usePrefersReducedMotion();
-  useTimelineProgress(listRef, reducedMotion);
-
   return (
     <Section id="experience" title="Experience" intro="Three teams, most recent first.">
-      <ol ref={listRef} className="relative space-y-14" style={{ "--progress": 0 }}>
+      <ol className="relative space-y-14">
         <span aria-hidden="true" className="absolute bottom-2 left-[7px] top-2 w-px bg-rule" />
-        <span
-          aria-hidden="true"
-          className="absolute bottom-2 left-[7px] top-2 w-px origin-top bg-accent"
-          style={{ transform: "scaleY(var(--progress))" }}
-        />
+        <span aria-hidden="true" className="spine-fill absolute bottom-2 left-[7px] top-2 w-0.5 -translate-x-px bg-accent" />
 
-        {experience.map((role) => (
-          <li key={role.id} className="role-in relative pl-9 sm:pl-12">
+        {experience.map((role, index) => (
+          <Reveal as="li" key={role.id} variant="slide-x" index={index % 2} className="relative pl-9 sm:pl-12">
             <span
               aria-hidden="true"
               className={`role-dot absolute left-0 top-[0.55rem] h-[15px] w-[15px] rounded-full border-2 border-accent ${
@@ -90,7 +50,7 @@ export function Experience() {
               <span className="font-medium text-ink">Stack: </span>
               {role.tech.map(techLabel).join(", ")}
             </p>
-          </li>
+          </Reveal>
         ))}
       </ol>
     </Section>
