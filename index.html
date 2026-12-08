@@ -50,6 +50,7 @@
     <script>
       (function () {
         var root = document.documentElement;
+        root.classList.add("js");
         var match = window.matchMedia ? window.matchMedia.bind(window) : null;
 
         // Apply the saved or system theme before first paint to avoid a flash.

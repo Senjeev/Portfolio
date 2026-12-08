@@ -23,6 +23,17 @@ export const profile = {
   ],
 };
 
+// The same story as `about`, as steps. Derived from that text only.
+export const journey = [
+  { title: "Where it started", text: "HTML, CSS and PHP, building an e-Sevai clone." },
+  { title: "Full stack", text: "Grew into full stack work with the MERN stack." },
+  { title: "Adapt.io", text: "Asynchronous Python crawlers and FastAPI services for enterprise data extraction." },
+  {
+    title: "Foxsense Innovations",
+    text: "Features for a customer-facing extension and its admin side with NestJS, React and AWS, with Claude Code and the Model Context Protocol (MCP) for AI-assisted development.",
+  },
+];
+
 export const navItems = [
   { id: "about", label: "About" },
   { id: "experience", label: "Experience" },

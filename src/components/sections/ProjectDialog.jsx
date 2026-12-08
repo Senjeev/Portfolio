@@ -1,16 +1,21 @@
 import { useEffect, useRef } from "react";
 import { FiExternalLink, FiGithub, FiX } from "react-icons/fi";
 import { RichText } from "../../lib/rich-text";
-import { techLabel } from "../../lib/skills";
+import { TechList } from "../ui/TechIcon";
 
-/** Case study for one project in a native modal dialog. */
-export function ProjectDialog({ project, onClose }) {
+/**
+ * Case study for one project in a native modal dialog. It stays mounted with
+ * the last project so the close transition can play; `open` drives it.
+ */
+export function ProjectDialog({ project, open, onClose }) {
   const ref = useRef(null);
 
   useEffect(() => {
     const dialog = ref.current;
-    if (project && dialog && !dialog.open) dialog.showModal();
-  }, [project]);
+    if (!dialog) return;
+    if (open && !dialog.open) dialog.showModal();
+    if (!open && dialog.open) dialog.close();
+  }, [open, project]);
 
   if (!project) return null;
 
@@ -24,13 +29,13 @@ export function ProjectDialog({ project, onClose }) {
       onClose={onClose}
       onClick={(event) => event.target === ref.current && close()}
       aria-labelledby="project-dialog-title"
-      className="m-auto w-[min(40rem,calc(100vw-2rem))] max-h-[min(44rem,calc(100dvh-2rem))] rounded-2xl border border-rule bg-paper p-0 text-ink shadow-2xl backdrop:bg-ink/40 backdrop:backdrop-blur-sm"
+      className="project-dialog m-auto max-h-[min(44rem,calc(100dvh-2rem))] w-[min(40rem,calc(100vw-2rem))] rounded-lg border border-rule bg-paper p-0 text-ink"
     >
       <div className="p-6 sm:p-8">
         <div className="flex items-start justify-between gap-4">
           <div>
             <p className="text-muted">{project.kind}</p>
-            <h3 id="project-dialog-title" className="heading mt-1 text-[2rem]">
+            <h3 id="project-dialog-title" className="t-h2 mt-1 text-[2rem]">
               {project.name}
             </h3>
           </div>
@@ -54,10 +59,9 @@ export function ProjectDialog({ project, onClose }) {
           ))}
         </ul>
 
-        <p className="mt-6 text-[0.95rem] text-muted">
-          <span className="font-medium text-ink">Stack: </span>
-          {project.tech.map(techLabel).join(", ")}
-        </p>
+        <div className="mt-6">
+          <TechList entries={project.tech} label="Stack" />
+        </div>
 
         <div className="mt-7 flex flex-wrap gap-3">
           <a href={project.repo} target="_blank" rel="noreferrer" className="btn-primary">

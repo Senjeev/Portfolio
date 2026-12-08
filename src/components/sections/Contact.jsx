@@ -1,8 +1,9 @@
 import { useEffect, useRef, useState } from "react";
-import { FiCheck, FiCopy, FiDownload, FiGithub, FiLinkedin, FiMapPin, FiPhone } from "react-icons/fi";
+import { FiArrowUpRight, FiCheck, FiCopy, FiDownload, FiGithub, FiLinkedin, FiMapPin, FiPhone } from "react-icons/fi";
 import { profile } from "../../data/profile";
 import { copyText } from "../../lib/clipboard";
-import { sendContact, validateContact } from "../../lib/contact";
+import { CONTACT_ENDPOINT, sendContact, validateContact } from "../../lib/contact";
+import { Magnetic } from "../../motion/Magnetic";
 import { Reveal } from "../../motion/Reveal";
 import { Section } from "../ui/Section";
 
@@ -65,7 +66,14 @@ function ContactForm() {
   const describedBy = (field) => (errors[field] ? `${field}-error` : undefined);
 
   return (
-    <form noValidate onSubmit={submit} className="space-y-5" aria-describedby="form-status">
+    <form
+      noValidate
+      action={CONTACT_ENDPOINT}
+      method="POST"
+      onSubmit={submit}
+      className="space-y-5"
+      aria-describedby="form-status"
+    >
       <Field id="name" label="Name" error={errors.name}>
         <input
           id="name"
@@ -133,7 +141,7 @@ export function Contact() {
 
   useEffect(() => {
     if (!copied) return undefined;
-    const timer = setTimeout(() => setCopied(false), 2000);
+    const timer = setTimeout(() => setCopied(false), 2500);
     return () => clearTimeout(timer);
   }, [copied]);
 
@@ -157,23 +165,39 @@ export function Contact() {
   };
 
   return (
-    <Section id="contact" title="Contact" intro="Have a role, a project or a question? Email me or send a message here.">
-      <div className="grid gap-14 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)] lg:gap-12">
+    <Section
+      id="contact"
+      title="Have a role or a project in mind?"
+      intro="Email me or send a message here."
+      layout="stacked"
+    >
+      <div className="grid gap-14 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.05fr)] lg:gap-16">
         <Reveal>
           <p className="text-muted">Email</p>
-          <a ref={emailRef} href={`mailto:${profile.email}`} className="heading link underline-draw mt-1 inline-block text-[clamp(1.3rem,2.6vw,1.75rem)] no-underline [overflow-wrap:anywhere]">
-            {profile.email}
-          </a>
-          <div className="mt-4 flex flex-wrap gap-3">
+          <Magnetic
+            href={`mailto:${profile.email}`}
+            max={6}
+            strength={0.12}
+            className="link-plain t-h3 mt-1 inline-block text-[clamp(1.4rem,3vw,2.1rem)] [overflow-wrap:anywhere]"
+          >
+            <span ref={emailRef} className="underline-draw">
+              {profile.email}
+            </span>
+          </Magnetic>
+          <div className="mt-5 flex flex-wrap items-center gap-3">
             <button type="button" onClick={copyEmail} className="btn-quiet" aria-live="polite">
-              {copied ? <FiCheck aria-hidden="true" className="text-ok" /> : <FiCopy aria-hidden="true" />}
+              {copied ? <FiCheck aria-hidden="true" className="check-pop text-ok" /> : <FiCopy aria-hidden="true" />}
               {copied ? "Email copied" : "Copy email"}
             </button>
-            {manual && <span role="status" className="self-center text-[0.95rem] text-muted">Press Ctrl+C to copy the selected address.</span>}
-            <a href={profile.resume} download className="btn-quiet">
+            <Magnetic href={profile.resume} download className="btn-quiet">
               <FiDownload aria-hidden="true" /> Download resume
-            </a>
+            </Magnetic>
           </div>
+          {manual && (
+            <p role="status" className="t-small mt-3 text-muted">
+              Press Ctrl+C (Cmd+C on Mac) to copy the selected address.
+            </p>
+          )}
 
           <ul className="mt-10 divide-y divide-rule border-y border-rule">
             {channels.map(({ icon: Icon, label, value, href, external }) => (
@@ -183,10 +207,11 @@ export function Contact() {
                 {href ? (
                   <a
                     href={href}
-                    className="link min-w-0 truncate"
+                    className="link group inline-flex min-w-0 items-center gap-1.5"
                     {...(external ? { target: "_blank", rel: "noreferrer" } : {})}
                   >
-                    {value}
+                    <span className="truncate">{value}</span>
+                    {external && <FiArrowUpRight aria-hidden="true" className="nudge-up shrink-0" size={15} />}
                   </a>
                 ) : (
                   <span>{value}</span>
@@ -196,8 +221,8 @@ export function Contact() {
           </ul>
         </Reveal>
 
-        <Reveal index={1} className="rounded-2xl border border-rule bg-surface p-6 sm:p-8">
-          <h3 className="heading text-[1.6rem]">Send a message</h3>
+        <Reveal index={1} className="card p-6 sm:p-8">
+          <h3 className="t-h3">Send a message</h3>
           <p className="mb-6 mt-1 text-muted">It goes straight to my inbox.</p>
           <ContactForm />
         </Reveal>

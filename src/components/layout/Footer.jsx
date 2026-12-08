@@ -12,7 +12,7 @@ export function Footer() {
     <footer className="border-t border-rule py-12">
       <div className="page-x flex flex-col gap-8 md:flex-row md:items-start md:justify-between">
         <div>
-          <p className="heading text-xl">{profile.name}</p>
+          <p className="t-h3 text-xl">{profile.name}</p>
           <p className="mt-1 text-muted">
             {profile.role}, {profile.location}
           </p>

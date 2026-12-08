@@ -237,21 +237,6 @@
   }
 }
 
-/* Temporary aliases until every component uses the .t-* roles. */
-.display {
-  font-variation-settings: "wdth" 75, "opsz" 96;
-  font-weight: 750;
-  letter-spacing: -0.025em;
-  line-height: 0.9;
-}
-
-.heading {
-  font-variation-settings: "wdth" 85, "opsz" 48;
-  font-weight: 700;
-  letter-spacing: -0.015em;
-  line-height: 1.05;
-}
-
 @layer components {
   /* ---------- Header ---------- */
   .site-header {
@@ -472,5 +457,244 @@
     .hero-outline {
       display: block;
     }
+  }
+}
+
+@layer components {
+  .link-plain {
+    color: rgb(var(--ink));
+    transition: color var(--dur-short) var(--ease-out);
+  }
+
+  .link-plain:hover {
+    color: rgb(var(--accent));
+  }
+
+  /* ---------- Tech chips and skill chips ---------- */
+  .tech-glyph {
+    display: inline-flex;
+  }
+
+  .tech-glyph > svg {
+    animation: fade-in var(--dur-med) var(--ease-out);
+  }
+
+  .tech-chip {
+    min-height: 2rem;
+    padding-inline: 0.625rem;
+    font-size: 0.875rem;
+    font-weight: 500;
+    background: transparent;
+  }
+
+  .tech-chip-icon {
+    color: rgb(var(--muted));
+  }
+
+  .skill-chip {
+    min-height: 2.5rem;
+    cursor: pointer;
+    transition: border-color var(--dur-short) var(--ease-out), background-color var(--dur-short) var(--ease-out),
+      color var(--dur-short) var(--ease-out), translate var(--dur-short) var(--ease-out);
+  }
+
+  .skill-chip:hover {
+    border-color: rgb(var(--ink));
+    translate: 0 -1px;
+  }
+
+  .skill-chip-icon {
+    color: rgb(var(--muted));
+    transition: color var(--dur-short) var(--ease-out);
+  }
+
+  .skill-chip:hover .skill-chip-icon {
+    color: rgb(var(--accent));
+  }
+
+  .skill-chip-selected,
+  .skill-chip-selected:hover {
+    border-color: rgb(var(--ink));
+    background: rgb(var(--ink));
+    color: rgb(var(--paper));
+  }
+
+  .skill-chip-selected .skill-chip-icon,
+  .skill-chip-selected:hover .skill-chip-icon {
+    color: rgb(var(--paper));
+  }
+
+  /* ---------- Experience ---------- */
+  .role .role-dot {
+    transition: background-color var(--dur-short) var(--ease-out);
+  }
+
+  .role:is(:hover, :focus-within) .role-dot {
+    background-color: rgb(var(--accent));
+  }
+
+  .role .role-date {
+    transition: color var(--dur-short) var(--ease-out);
+  }
+
+  .role:is(:hover, :focus-within) .role-date {
+    color: rgb(var(--ink));
+  }
+
+  /* Collapsed only while JavaScript runs; always open in print. */
+  .disclosure-panel {
+    display: grid;
+    grid-template-rows: 1fr;
+  }
+
+  .disclosure-inner {
+    min-height: 0;
+    overflow: hidden;
+  }
+
+  html.js .disclosure-panel[data-open="false"] {
+    grid-template-rows: 0fr;
+    visibility: hidden;
+  }
+
+  html.js .disclosure-panel {
+    transition: grid-template-rows var(--dur-med) var(--ease-out), visibility 0s linear 0s;
+  }
+
+  html.js .disclosure-panel[data-open="false"] {
+    transition: grid-template-rows var(--dur-med) var(--ease-out), visibility 0s linear var(--dur-med);
+  }
+
+  html:not(.js) .disclosure-toggle {
+    display: none;
+  }
+
+  /* ---------- Project rows ---------- */
+  .project-row {
+    border-bottom: 1px solid rgb(var(--rule));
+    transition: opacity var(--dur-short) var(--ease-out);
+  }
+
+  /* The fill sweeps in from the left (transform only). */
+  .project-row-fill {
+    position: absolute;
+    inset: 0;
+    background: rgb(var(--surface-2));
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform var(--dur-med) var(--ease-out);
+  }
+
+  .project-row:is(:hover, :focus-within) .project-row-fill {
+    transform: scaleX(1);
+  }
+
+  .project-row-body {
+    transition: translate var(--dur-med) var(--ease-out);
+  }
+
+  .project-row:is(:hover, :focus-within) .project-row-body {
+    translate: 8px 0;
+  }
+
+  /* The whole row opens the dialog; the GitHub link sits above this layer. */
+  .project-open::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+  }
+
+  .project-open:focus-visible {
+    outline-offset: 2px;
+  }
+
+  .row-arrow {
+    transition: transform var(--dur-med) var(--ease-out);
+  }
+
+  .project-row:is(:hover, :focus-within) .row-arrow {
+    transform: rotate(-45deg);
+  }
+
+  @media (hover: hover) and (min-width: 1024px) {
+    .project-list:has(.project-row:hover) .project-row:not(:hover) {
+      opacity: 0.55;
+    }
+  }
+
+  /* ---------- Cursor label (fine pointers only; see CursorLabel) ---------- */
+  .cursor-label {
+    position: fixed;
+    left: 0;
+    top: 0;
+    z-index: 60;
+    pointer-events: none;
+    border-radius: 999px;
+    background: rgb(var(--ink));
+    padding: 0.35rem 0.8rem;
+    color: rgb(var(--paper));
+    font-size: 0.875rem;
+    font-weight: 550;
+    white-space: nowrap;
+    opacity: 0;
+    scale: 0.6;
+    transition: opacity var(--dur-short) var(--ease-out), scale var(--dur-short) var(--ease-out);
+  }
+
+  .cursor-label[data-visible="true"] {
+    opacity: 1;
+    scale: 1;
+  }
+
+  /* ---------- Project dialog: fades and scales in, out at 65% of the time ---------- */
+  .project-dialog {
+    box-shadow: var(--shadow-2);
+    opacity: 0;
+    scale: 0.96;
+    transition: opacity var(--dur-short) var(--ease-in), scale var(--dur-short) var(--ease-in),
+      overlay var(--dur-short) allow-discrete, display var(--dur-short) allow-discrete;
+  }
+
+  .project-dialog[open] {
+    opacity: 1;
+    scale: 1;
+    transition: opacity var(--dur-med) var(--ease-out), scale var(--dur-med) var(--ease-out),
+      overlay var(--dur-med) allow-discrete, display var(--dur-med) allow-discrete;
+  }
+
+  @starting-style {
+    .project-dialog[open] {
+      opacity: 0;
+      scale: 0.96;
+    }
+  }
+
+  .project-dialog::backdrop {
+    background: rgb(var(--ink) / 0.4);
+    backdrop-filter: blur(3px);
+    opacity: 0;
+    transition: opacity var(--dur-short) var(--ease-in), overlay var(--dur-short) allow-discrete,
+      display var(--dur-short) allow-discrete;
+  }
+
+  .project-dialog[open]::backdrop {
+    opacity: 1;
+    transition-duration: var(--dur-med);
+  }
+
+  @starting-style {
+    .project-dialog[open]::backdrop {
+      opacity: 0;
+    }
+  }
+
+  .check-pop {
+    animation: check-pop var(--dur-med) var(--ease-spring) backwards;
+  }
+}
+
+@keyframes check-pop {
+  from {
+    transform: scale(0);
   }
 }

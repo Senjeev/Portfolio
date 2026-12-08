@@ -133,6 +133,25 @@ html.motion [data-reveal].is-in .underline-draw {
   }
 }
 
+/* A line that draws downward once its container is revealed. */
+.line-draw {
+  transform-origin: top;
+}
+
+html.motion:not(.reveal-all) [data-reveal]:not(.is-in) .line-draw {
+  transform: scaleY(0);
+}
+
+html.motion [data-reveal].is-in .line-draw {
+  animation: line-draw 900ms var(--ease-out) 150ms backwards;
+}
+
+@keyframes line-draw {
+  from {
+    transform: scaleY(0);
+  }
+}
+
 /* Experience role dot pops when its role is revealed. */
 html.motion [data-reveal].is-in .role-dot {
   animation: dot-pop var(--dur-med) var(--ease-spring) calc(var(--i, 0) * var(--stagger) + 200ms) backwards;
