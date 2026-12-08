@@ -96,7 +96,7 @@ function ProjectRow({ project, index, onOpen }) {
         </div>
 
         <div className="col-start-2 flex items-center gap-2 lg:col-start-3 lg:self-center">
-          <span aria-hidden="true" className="row-cta t-label hidden items-center gap-2 text-ink sm:inline-flex">
+          <span aria-hidden="true" className="row-cta t-label inline-flex items-center gap-2 text-ink">
             Read details
             <FiArrowRight className="row-arrow" />
           </span>
