@@ -1,0 +1,82 @@
+/*
+ * Design tokens. The only place colours are written as hex-equivalent values.
+ * Theme: off-white paper with deep forest green, plus a dark variant.
+ * Colours are space-separated RGB channels so Tailwind can add alpha.
+ * Contrast for every text and UI pairing is checked by scripts/contrast-final.py
+ * (results are listed in the implementation report).
+ */
+:root {
+  /* Colour, light */
+  --paper: 247 247 242; /* #F7F7F2 page background */
+  --surface: 255 255 255; /* #FFFFFF cards, form, dialog */
+  --surface-2: 237 239 231; /* #EDEFE7 hover fills */
+  --ink: 32 40 32; /* #202820 text, headings */
+  --muted: 85 96 87; /* #556057 secondary text */
+  --rule: 220 224 214; /* #DCE0D6 hairlines (decorative) */
+  --field: 122 134 125; /* #7A867D input borders (UI, 3:1) */
+  --accent: 36 75 59; /* #244B3B primary button, links, focus */
+  --accent-strong: 26 56 44; /* #1A382C primary hover */
+  --on-accent: 255 255 255; /* #FFFFFF text on primary */
+  --accent-soft: 213 230 211; /* #D5E6D3 chips, selected states */
+  --plate: 182 205 185; /* #B6CDB9 sage backing shape behind the photo */
+  --scrim: 32 40 32; /* dialog backdrop */
+  --scrim-a: 0.4;
+  --ok: 31 107 69; /* #1F6B45 */
+  --danger: 179 38 30; /* #B3261E */
+
+  /* Type */
+  --font-sans: "Bricolage Grotesque", ui-sans-serif, system-ui, sans-serif;
+
+  /* Space, radius, shadow */
+  --page: 76rem;
+  --gutter: clamp(1.25rem, 4vw, 2.5rem);
+  --section-y: clamp(5rem, 8vw, 8rem);
+  --r-sm: 6px;
+  --r-md: 10px;
+  --r-lg: 18px;
+  --r-arch: 50% 50% 22px 22px / 40% 40% 22px 22px; /* semicircle top on a 4:5 frame */
+  --shadow-1: 0 1px 2px rgb(var(--ink) / 0.06), 0 2px 8px -2px rgb(var(--ink) / 0.08);
+  --shadow-2: 0 18px 40px -24px rgb(var(--ink) / 0.35);
+
+  /* Motion */
+  --dur-micro: 120ms;
+  --dur-short: 220ms;
+  --dur-med: 420ms;
+  --dur-long: 700ms;
+  --dur-hero: 900ms;
+  --stagger: 60ms;
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-in: cubic-bezier(0.55, 0, 1, 0.45);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --ease-spring: var(--ease-out);
+
+  color-scheme: light;
+}
+
+@supports (transition-timing-function: linear(0, 1)) {
+  :root {
+    --ease-spring: linear(0, 0.35 12%, 0.9 28%, 1.06 40%, 1.01 55%, 0.995 70%, 1);
+  }
+}
+
+:root[data-theme="dark"] {
+  --paper: 16 22 19; /* #101613 */
+  --surface: 24 32 27; /* #18201B */
+  --surface-2: 32 43 36; /* #202B24 */
+  --ink: 230 236 230; /* #E6ECE6 */
+  --muted: 160 173 163; /* #A0ADA3 */
+  --rule: 43 58 49; /* #2B3A31 */
+  --field: 102 119 107; /* #66776B */
+  --accent: 182 205 185; /* #B6CDB9 */
+  --accent-strong: 211 228 214; /* #D3E4D6 */
+  --on-accent: 16 35 26; /* #10231A */
+  --accent-soft: 35 64 52; /* #234034 */
+  --plate: 35 64 52; /* #234034 */
+  --ok: 124 211 160; /* #7CD3A0 */
+  --danger: 255 138 128; /* #FF8A80 */
+  --scrim: 0 0 0;
+  --scrim-a: 0.62;
+  --shadow-1: 0 0 0 1px rgb(var(--rule));
+  --shadow-2: 0 0 0 1px rgb(var(--rule));
+  color-scheme: dark;
+}

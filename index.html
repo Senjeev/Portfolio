@@ -2,12 +2,109 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg+xml" href="/portfolio.jpg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Portfolio</title>
+    <title>Senjeev G | Full Stack Developer</title>
+    <meta
+      name="description"
+      content="Senjeev G is a full stack developer at Foxsense Innovations building Chrome extensions, secure credential workflows, REST APIs and data pipelines with React, TypeScript, NestJS, Node.js and Python."
+    />
+    <meta name="author" content="Senjeev G" />
+    <link rel="canonical" href="https://senjeev.vercel.app/" />
+    <meta name="theme-color" content="#F7F7F2" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Senjeev G" />
+    <meta property="og:title" content="Senjeev G | Full Stack Developer" />
+    <meta
+      property="og:description"
+      content="Chrome extensions, secure credential workflows, REST APIs and data pipelines with React, TypeScript, NestJS, Node.js and Python."
+    />
+    <meta property="og:url" content="https://senjeev.vercel.app/" />
+    <meta property="og:image" content="https://senjeev.vercel.app/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Senjeev G, full stack developer" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Senjeev G | Full Stack Developer" />
+    <meta
+      name="twitter:description"
+      content="Chrome extensions, secure credential workflows, REST APIs and data pipelines."
+    />
+    <meta name="twitter:image" content="https://senjeev.vercel.app/og-image.png" />
+
+    <link rel="preload" href="/fonts/bricolage-grotesque-latin.woff2" as="font" type="font/woff2" crossorigin />
+    <link
+      rel="preload"
+      as="image"
+      type="image/avif"
+      imagesrcset="/img/portrait-480.avif 480w, /img/portrait-800.avif 800w, /img/portrait-1200.avif 1200w"
+      imagesizes="(min-width: 1024px) 26rem, (min-width: 640px) 50vw, 78vw"
+      fetchpriority="high"
+    />
+    <link rel="icon" href="/favicon.ico" sizes="48x48" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="manifest" href="/site.webmanifest" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+
+
+    <script>
+      (function () {
+        var root = document.documentElement;
+        root.classList.add("js");
+        var match = window.matchMedia ? window.matchMedia.bind(window) : null;
+
+        // Apply the saved or system theme before first paint to avoid a flash.
+        var theme;
+        try {
+          theme = localStorage.getItem("theme");
+        } catch (e) {}
+        if (theme !== "dark" && theme !== "light") {
+          theme = match && match("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+        }
+        root.dataset.theme = theme;
+
+        // Content is visible by default. Reveal animations (html.motion) start
+        // only for visitors without a reduced-motion preference, never in print.
+        if (match) {
+          var calm = match("(prefers-reduced-motion: no-preference)");
+          var sync = function () {
+            root.classList.toggle("motion", calm.matches && !match("print").matches);
+          };
+          sync();
+          if (calm.addEventListener) calm.addEventListener("change", sync);
+        }
+        window.addEventListener("beforeprint", function () {
+          root.classList.add("reveal-all");
+        });
+        // Safety net: if the app has not started within 2.5s, show everything.
+        // The app clears this timer when it mounts.
+        window.__revealTimer = setTimeout(function () {
+          root.classList.add("reveal-all");
+        }, 2500);
+      })();
+    </script>
+
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Person",
+        "name": "Senjeev G",
+        "jobTitle": "Full Stack Developer",
+        "worksFor": { "@type": "Organization", "name": "Foxsense Innovations" },
+        "alumniOf": "Coimbatore Institute of Technology",
+        "url": "https://senjeev.vercel.app/",
+        "email": "mailto:senjeevganesan77@gmail.com",
+        "sameAs": ["https://github.com/Senjeev", "https://www.linkedin.com/in/senjeev-g77/"]
+      }
+    </script>
   </head>
   <body>
-    <div id="root"></div>
+    <div id="root"><!--app-html--></div>
+    <noscript>
+      <p style="padding: 1rem 2rem; font-family: system-ui, sans-serif">
+        Contact: <a href="mailto:senjeevganesan77@gmail.com">senjeevganesan77@gmail.com</a>
+      </p>
+    </noscript>
     <script type="module" src="/src/main.jsx"></script>
   </body>
 </html>

@@ -1,0 +1,10 @@
+# Senjeev G
+
+> Full stack developer at Foxsense Innovations, based in Avinashi, Tiruppur, India. Builds Chrome extensions, secure credential workflows, REST APIs and data pipelines with React, TypeScript, NestJS, Node.js and Python.
+
+## Links
+
+- [Portfolio](https://senjeev.vercel.app/): experience, skills, projects and contact
+- [Resume (PDF)](https://senjeev.vercel.app/Senjeev-G.pdf)
+- [GitHub](https://github.com/Senjeev)
+- [LinkedIn](https://www.linkedin.com/in/senjeev-g77/)

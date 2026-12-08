@@ -1,0 +1,390 @@
+/*
+ * Motion.
+ *
+ * Content is visible by default. The inline script in index.html adds
+ * `html.motion` only when the visitor has not asked for reduced motion and the
+ * page is not being printed, and only then do reveal-once elements start
+ * hidden. `html.reveal-all` (safety timer, print) overrides that. Elements are
+ * revealed once, by one shared IntersectionObserver adding `.is-in`.
+ *
+ * Only transform, opacity and clip-path animate. Scroll-linked motion
+ * (progress bar, experience spine, hero parallax, diagram) uses CSS scroll
+ * timelines, so it costs no JavaScript and falls back to a static end state.
+ */
+
+/* ---------- Reveal once: hidden start states ---------- */
+html.motion:not(.reveal-all) [data-reveal]:not(.is-in) {
+  opacity: 0;
+}
+
+html.motion:not(.reveal-all) [data-reveal="mask"]:not(.is-in) {
+  opacity: 1;
+  clip-path: inset(0 0 100% 0);
+}
+
+/* ---------- Reveal once: the animation, played when `.is-in` arrives ---------- */
+html.motion [data-reveal].is-in {
+  animation: var(--reveal, reveal-rise) var(--dur-long) var(--ease-out) backwards;
+  animation-delay: calc(var(--i, 0) * var(--stagger) + var(--delay, 0ms));
+}
+
+html.motion [data-reveal="rise"] {
+  --reveal: reveal-rise;
+}
+html.motion [data-reveal="fade"] {
+  --reveal: reveal-fade;
+}
+html.motion [data-reveal="mask"] {
+  --reveal: reveal-mask;
+}
+html.motion [data-reveal="slide-x"] {
+  --reveal: reveal-slide-x;
+}
+html.motion [data-reveal="scale-in"] {
+  --reveal: reveal-scale-in;
+}
+
+@keyframes reveal-rise {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+}
+@keyframes reveal-fade {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes reveal-mask {
+  from {
+    clip-path: inset(0 0 100% 0);
+    transform: translateY(16px);
+  }
+  to {
+    clip-path: inset(-1rem);
+  }
+}
+@keyframes reveal-slide-x {
+  from {
+    opacity: 0;
+    transform: translateX(-24px);
+  }
+}
+@keyframes reveal-scale-in {
+  from {
+    opacity: 0;
+    transform: scale(0.96);
+  }
+}
+
+/* ---------- Split text: words or characters rise through a mask ---------- */
+.split-word {
+  display: inline-block;
+  white-space: nowrap;
+}
+
+.split-mask {
+  display: inline-block;
+  overflow: clip;
+  vertical-align: top;
+  padding: 0.14em 0.03em;
+  margin: -0.14em -0.03em;
+}
+
+.split-unit {
+  display: inline-block;
+}
+
+html.motion:not(.reveal-all) [data-split="view"]:not(.is-in) .split-unit {
+  transform: translateY(110%);
+}
+
+html.motion [data-split="view"].is-in .split-unit,
+html.motion [data-split="load"] .split-unit {
+  animation: split-up var(--dur-long) var(--ease-out) backwards;
+  animation-delay: calc(var(--start, 0ms) + var(--i, 0) * var(--step, var(--stagger)));
+}
+
+@keyframes split-up {
+  from {
+    transform: translateY(110%);
+  }
+}
+
+/* Draw an underline under the email once its container is revealed. */
+.underline-draw {
+  background-image: linear-gradient(rgb(var(--accent)), rgb(var(--accent)));
+  background-repeat: no-repeat;
+  background-position: 0 100%;
+  background-size: 100% 2px;
+}
+
+html.motion:not(.reveal-all) [data-reveal]:not(.is-in) .underline-draw {
+  background-size: 0% 2px;
+}
+
+html.motion [data-reveal].is-in .underline-draw {
+  animation: underline-draw 900ms var(--ease-out) 350ms backwards;
+}
+
+@keyframes underline-draw {
+  from {
+    background-size: 0% 2px;
+  }
+}
+
+/* A line that draws downward once its container is revealed. */
+.line-draw {
+  transform-origin: top;
+}
+
+html.motion:not(.reveal-all) [data-reveal]:not(.is-in) .line-draw {
+  transform: scaleY(0);
+}
+
+html.motion [data-reveal].is-in .line-draw {
+  animation: line-draw 900ms var(--ease-out) 150ms backwards;
+}
+
+@keyframes line-draw {
+  from {
+    transform: scaleY(0);
+  }
+}
+
+/* Experience role dot pops when its role is revealed. */
+html.motion [data-reveal].is-in .role-dot {
+  animation: dot-pop var(--dur-med) var(--ease-spring) calc(var(--i, 0) * var(--stagger) + 200ms) backwards;
+}
+
+@keyframes dot-pop {
+  from {
+    transform: scale(0.3);
+  }
+}
+
+/* ---------- Reading progress bar under the header ---------- */
+.scroll-progress {
+  transform: scaleX(0);
+}
+
+/* ---------- Theme switch: circular reveal from the toggle button ---------- */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  ::view-transition-new(root) {
+    animation: theme-reveal 650ms var(--ease-in-out);
+  }
+
+  @keyframes theme-reveal {
+    from {
+      clip-path: circle(0 at var(--vt-x, 100%) var(--vt-y, 0));
+    }
+    to {
+      clip-path: circle(var(--vt-r, 150vmax) at var(--vt-x, 100%) var(--vt-y, 0));
+    }
+  }
+}
+
+/* ---------- Experience spine: static full line unless scroll timelines run ---------- */
+.spine-fill {
+  transform-origin: top;
+}
+
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .scroll-progress {
+      animation: grow-x linear both;
+      animation-timeline: scroll(root block);
+    }
+
+    @keyframes grow-x {
+      from {
+        transform: scaleX(0);
+      }
+      to {
+        transform: scaleX(1);
+      }
+    }
+
+    .spine-fill {
+      animation: spine-grow linear both;
+      animation-timeline: view();
+      animation-range: cover 45vh cover calc(100% - 55vh);
+    }
+
+    @keyframes spine-grow {
+      from {
+        transform: scaleY(0);
+      }
+      to {
+        transform: scaleY(1);
+      }
+    }
+
+    /* ---------- Projects: the architecture diagram builds itself ---------- */
+    .diagram {
+      view-timeline: --diagram block;
+    }
+
+    .diagram .d-node {
+      animation: node-in linear both;
+      animation-timeline: --diagram;
+      animation-range: entry calc(20% + var(--i, 0) * 12%) cover calc(35% + var(--i, 0) * 6%);
+      transform-box: fill-box;
+      transform-origin: center;
+    }
+
+    @keyframes node-in {
+      from {
+        opacity: 0;
+        transform: translateY(14px) scale(0.92);
+      }
+      to {
+        opacity: 1;
+        transform: none;
+      }
+    }
+
+    .diagram .d-wire {
+      stroke-dasharray: 60;
+      animation: draw-wire linear both;
+      animation-timeline: --diagram;
+      animation-range: entry 55% cover 45%;
+    }
+
+    @keyframes draw-wire {
+      from {
+        stroke-dashoffset: 60;
+      }
+      to {
+        stroke-dashoffset: 0;
+      }
+    }
+  }
+}
+
+/* ---------- Hero entrance (CSS only, gated by html.motion) ---------- */
+html.motion .site-header {
+  animation: fade-in 300ms var(--ease-out) backwards;
+}
+
+html.motion .hero-plate {
+  animation: plate-in 700ms var(--ease-out) 60ms backwards;
+}
+
+html.motion .hero-frame {
+  animation: frame-in var(--dur-hero) var(--ease-out) 120ms backwards;
+}
+
+html.motion .hero-img {
+  animation: img-settle 1100ms var(--ease-out) 120ms backwards;
+}
+
+html.motion .hero-in {
+  animation: hero-in 500ms var(--ease-out) var(--d, 0ms) backwards;
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes plate-in {
+  from {
+    opacity: 0;
+    scale: 0.94;
+  }
+}
+
+@keyframes frame-in {
+  from {
+    clip-path: inset(100% 0 0 0);
+  }
+}
+
+@keyframes img-settle {
+  from {
+    scale: 1.12;
+  }
+}
+
+@keyframes hero-in {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+}
+
+/* ---------- Pointer-driven movement (set by useMagnetic) ---------- */
+.magnetic-inner {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  translate: var(--mx, 0px) var(--my, 0px);
+  transition: translate 500ms var(--ease-spring);
+}
+
+[data-magnetic-active] .magnetic-inner {
+  transition: translate 90ms linear;
+}
+
+.hero-plate {
+  translate: var(--px, 0px) var(--py, 0px);
+  transition: translate 600ms var(--ease-spring);
+}
+
+/* ---------- Hero scroll parallax: desktop, scroll timelines only ---------- */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) and (min-width: 64rem) {
+    .hero {
+      view-timeline: --hero block;
+    }
+
+    .hero-plate-scroll,
+    .hero-photo,
+    .hero-copy {
+      animation-timeline: --hero;
+      animation-range: exit 0% exit 100%;
+      animation-fill-mode: both;
+      animation-timing-function: linear;
+    }
+
+    .hero-plate-scroll {
+      animation-name: plate-drift;
+    }
+
+    .hero-photo {
+      animation-name: photo-drift;
+    }
+
+    .hero-copy {
+      animation-name: copy-drift;
+    }
+
+    @keyframes plate-drift {
+      to {
+        transform: translateY(-48px);
+      }
+    }
+
+    @keyframes photo-drift {
+      to {
+        transform: translateY(-4%);
+      }
+    }
+
+    @keyframes copy-drift {
+      to {
+        transform: translateY(-24px);
+        opacity: 0.2;
+      }
+    }
+  }
+}
