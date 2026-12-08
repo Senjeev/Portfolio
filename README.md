@@ -36,7 +36,7 @@ The resume download is `public/Senjeev-G.pdf`. Replace that file to update it.
 
 - **Theme:** off-white paper with deep forest green, plus a dark variant. Every colour, radius, shadow and motion duration is a token in `src/tokens.css`; Tailwind reads the colour tokens. Contrast was checked for both themes (body and muted text at least 4.5:1, button text at least 4.5:1, focus ring and input borders at least 3:1).
 - **Type roles:** `.t-display`, `.t-h2`, `.t-h3`, `.t-lead`, `.t-small`, `.t-label` in `src/index.css`, all one family.
-- **Hero portrait:** a 4:5 crop of the original photo, no retouching, in `public/img/portrait-{480,800,1200}.{avif,webp}`. Regenerate with `scripts/make-portraits.mjs` (uses a globally installed `sharp`). Favicons come from `scripts/make-icons.mjs`.
+- **Hero portrait:** a 4:5 crop of the original photo, no retouching, in `public/img/portrait-{480,800,1200}.{avif,webp}`. To replace it, export the same three widths as AVIF and WebP with those file names.
 
 ## Motion
 
