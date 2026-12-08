@@ -1,6 +1,7 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { FiCheck, FiCopy, FiDownload, FiGithub, FiLinkedin, FiMapPin, FiPhone } from "react-icons/fi";
 import { profile } from "../../data/profile";
+import { copyText } from "../../lib/clipboard";
 import { sendContact, validateContact } from "../../lib/contact";
 import { Section } from "../ui/Section";
 
@@ -126,6 +127,8 @@ function ContactForm() {
 
 export function Contact() {
   const [copied, setCopied] = useState(false);
+  const [manual, setManual] = useState(false);
+  const emailRef = useRef(null);
 
   useEffect(() => {
     if (!copied) return undefined;
@@ -134,12 +137,22 @@ export function Contact() {
   }, [copied]);
 
   const copyEmail = async () => {
-    try {
-      await navigator.clipboard.writeText(profile.email);
+    const result = await copyText(profile.email);
+    if (result === "copied") {
+      setManual(false);
       setCopied(true);
-    } catch {
-      window.location.href = `mailto:${profile.email}`;
+      return;
     }
+    // Clipboard is blocked: select the address so Ctrl+C / Cmd+C works.
+    const node = emailRef.current;
+    if (node) {
+      const range = document.createRange();
+      range.selectNodeContents(node);
+      const selection = window.getSelection();
+      selection.removeAllRanges();
+      selection.addRange(range);
+    }
+    setManual(true);
   };
 
   return (
@@ -147,7 +160,7 @@ export function Contact() {
       <div className="grid gap-14 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)] lg:gap-12">
         <div className="rise-in">
           <p className="text-muted">Email</p>
-          <a href={`mailto:${profile.email}`} className="heading link underline-draw mt-1 inline-block text-[clamp(1.3rem,2.6vw,1.75rem)] no-underline [overflow-wrap:anywhere]">
+          <a ref={emailRef} href={`mailto:${profile.email}`} className="heading link underline-draw mt-1 inline-block text-[clamp(1.3rem,2.6vw,1.75rem)] no-underline [overflow-wrap:anywhere]">
             {profile.email}
           </a>
           <div className="mt-4 flex flex-wrap gap-3">
@@ -155,6 +168,7 @@ export function Contact() {
               {copied ? <FiCheck aria-hidden="true" className="text-ok" /> : <FiCopy aria-hidden="true" />}
               {copied ? "Email copied" : "Copy email"}
             </button>
+            {manual && <span role="status" className="self-center text-[0.95rem] text-muted">Press Ctrl+C to copy the selected address.</span>}
             <a href={profile.resume} download className="btn-quiet">
               <FiDownload aria-hidden="true" /> Download resume
             </a>

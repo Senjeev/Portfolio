@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { FiCheck, FiCopy, FiFolder, FiLock } from "react-icons/fi";
+import { copyText } from "../../lib/clipboard";
 import { usePrefersReducedMotion } from "../../hooks/usePrefersReducedMotion";
 
 const PERIOD = 30;
@@ -42,12 +43,7 @@ export function VaultSketch() {
   }, [copied]);
 
   const copyCode = async () => {
-    try {
-      await navigator.clipboard.writeText(code);
-      setCopied(true);
-    } catch {
-      setCopied(false);
-    }
+    setCopied((await copyText(code)) === "copied");
   };
 
   return (

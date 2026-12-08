@@ -1,0 +1,47 @@
+/* Print: show everything, in black on white, with link targets spelled out. */
+@media print {
+  html,
+  body {
+    background: white !important;
+    color: black !important;
+  }
+
+  [data-reveal],
+  [data-reveal] *,
+  .split-char,
+  .split-word,
+  .hero *,
+  .scroll-progress {
+    opacity: 1 !important;
+    transform: none !important;
+    clip-path: none !important;
+    animation: none !important;
+    transition: none !important;
+    filter: none !important;
+  }
+
+  header[role="banner"],
+  .back-to-top,
+  .cursor-label,
+  #mobile-menu,
+  .theme-toggle,
+  .scroll-progress,
+  form,
+  .no-print {
+    display: none !important;
+  }
+
+  section {
+    break-inside: avoid-page;
+    padding-block: 1.5rem !important;
+  }
+
+  a[href^="http"]::after {
+    content: " (" attr(href) ")";
+    font-size: 0.85em;
+  }
+
+  .disclosure-panel {
+    grid-template-rows: 1fr !important;
+  }
+}
