@@ -1,9 +1,11 @@
-import { useEffect, useRef, useState } from "react";
-import { FiMenu, FiMoon, FiSun, FiX } from "react-icons/fi";
+import { useCallback, useRef, useState } from "react";
+import { FiMoon, FiSun } from "react-icons/fi";
 import { navItems, profile } from "../../data/profile";
 import { useActiveSection } from "../../hooks/useActiveSection";
 import { useScrolledPast } from "../../hooks/useScrolledPast";
 import { useTheme } from "../../hooks/useTheme";
+import { MobileMenu } from "./MobileMenu";
+import { NavIndicator } from "./NavIndicator";
 
 const sectionIds = navItems.map((item) => item.id);
 
@@ -12,35 +14,17 @@ export function Header() {
   const { theme, toggle } = useTheme();
   const [menuOpen, setMenuOpen] = useState(false);
   const scrolled = useScrolledPast("1px");
-  const menuRef = useRef(null);
-  const menuButtonRef = useRef(null);
-
-  useEffect(() => {
-    if (!menuOpen) return undefined;
-    menuRef.current?.querySelector("a")?.focus();
-    const onKey = (event) => {
-      if (event.key === "Escape") {
-        setMenuOpen(false);
-        menuButtonRef.current?.focus();
-      }
-    };
-    const onResize = () => window.innerWidth >= 768 && setMenuOpen(false);
-    document.addEventListener("keydown", onKey);
-    window.addEventListener("resize", onResize);
-    return () => {
-      document.removeEventListener("keydown", onKey);
-      window.removeEventListener("resize", onResize);
-    };
-  }, [menuOpen]);
+  const toggleRef = useRef(null);
+  const listRef = useRef(null);
+  const closeMenu = useCallback(() => setMenuOpen(false), []);
 
   const isDark = theme === "dark";
 
   return (
     <header
       role="banner"
-      className={`fixed inset-x-0 top-0 z-40 border-b bg-paper/85 backdrop-blur-md transition-colors ${
-        scrolled || menuOpen ? "border-rule" : "border-transparent"
-      }`}
+      data-scrolled={scrolled || menuOpen ? "true" : "false"}
+      className="site-header fixed inset-x-0 top-0 z-40 border-b bg-paper/85 backdrop-blur-md"
     >
       <a
         href="#main"
@@ -48,35 +32,25 @@ export function Header() {
       >
         Skip to content
       </a>
-      <div className="page-x flex h-16 items-center justify-between gap-4">
-        <a href="#top" className="heading text-xl" onClick={() => setMenuOpen(false)}>
+      <div className="page-x flex h-[3.75rem] items-center justify-between gap-4 md:h-16">
+        <a href="#top" className="t-h3 text-xl" onClick={closeMenu}>
           {profile.name}
         </a>
 
         <nav aria-label="Sections" className="hidden md:block">
-          <ul className="flex items-center gap-1">
-            {navItems.map(({ id, label }) => {
-              const current = active === id;
-              return (
-                <li key={id}>
-                  <a
-                    href={`#${id}`}
-                    aria-current={current ? "location" : undefined}
-                    className={`relative inline-flex h-11 items-center px-3 text-[0.95rem] transition-colors ${
-                      current ? "text-ink" : "text-muted hover:text-ink"
-                    }`}
-                  >
-                    {label}
-                    <span
-                      aria-hidden="true"
-                      className={`absolute inset-x-3 bottom-2 h-0.5 origin-left rounded-full bg-accent transition-transform duration-300 ${
-                        current ? "scale-x-100" : "scale-x-0"
-                      }`}
-                    />
-                  </a>
-                </li>
-              );
-            })}
+          <ul ref={listRef} className="relative flex items-center gap-1">
+            {navItems.map(({ id, label }) => (
+              <li key={id}>
+                <a
+                  href={`#${id}`}
+                  aria-current={active === id ? "location" : undefined}
+                  className="nav-link relative inline-flex h-11 items-center px-3 text-[0.95rem] font-medium"
+                >
+                  {label}
+                </a>
+              </li>
+            ))}
+            <NavIndicator containerRef={listRef} active={active} />
           </ul>
         </nav>
 
@@ -95,46 +69,25 @@ export function Header() {
             Resume
           </a>
           <button
-            ref={menuButtonRef}
+            ref={toggleRef}
             type="button"
-            className="icon-btn md:hidden"
+            className="icon-btn menu-toggle md:hidden"
             aria-expanded={menuOpen}
             aria-controls="mobile-menu"
             aria-label={menuOpen ? "Close menu" : "Open menu"}
             onClick={() => setMenuOpen((open) => !open)}
           >
-            {menuOpen ? <FiX size={22} /> : <FiMenu size={22} />}
+            <span aria-hidden="true" className="menu-bars">
+              <span />
+              <span />
+            </span>
           </button>
         </div>
       </div>
 
       <span aria-hidden="true" className="scroll-progress absolute inset-x-0 -bottom-px h-0.5 origin-left bg-accent" />
 
-      {menuOpen && (
-        <nav id="mobile-menu" ref={menuRef} aria-label="Sections" className="border-t border-rule md:hidden">
-          <ul className="page-x flex flex-col py-3">
-            {navItems.map(({ id, label }) => (
-              <li key={id}>
-                <a
-                  href={`#${id}`}
-                  onClick={() => setMenuOpen(false)}
-                  aria-current={active === id ? "location" : undefined}
-                  className={`heading flex min-h-[3.25rem] items-center text-[1.75rem] ${
-                    active === id ? "text-accent" : "text-ink"
-                  }`}
-                >
-                  {label}
-                </a>
-              </li>
-            ))}
-            <li className="mt-3 border-t border-rule pt-4">
-              <a href={profile.resume} download className="btn-primary w-full">
-                Download resume
-              </a>
-            </li>
-          </ul>
-        </nav>
-      )}
+      <MobileMenu open={menuOpen} onClose={closeMenu} toggleRef={toggleRef} active={active} />
     </header>
   );
 }
