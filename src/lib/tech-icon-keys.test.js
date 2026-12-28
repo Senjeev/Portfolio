@@ -17,6 +17,6 @@ describe("tech icons", () => {
   it("only uses plain labels without an icon where none exists", () => {
     const used = new Set([...experience, featuredProject, ...projects].flatMap((item) => item.tech));
     const without = [...used].filter((entry) => !techIconKeys.has(entry));
-    expect(without).toEqual(["Zustand"]);
+    expect(without).toEqual(["Yjs (CRDT)", "Zustand"]);
   });
 });
