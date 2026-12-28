@@ -27,7 +27,7 @@ function Featured() {
     >
       <Reveal>
         <p className="text-muted">
-          Featured project, <time>{p.date}</time>
+          Featured project, <time>{p.date}</time>, rebuilt <time>{p.rebuilt}</time>
         </p>
         <h3 id="featured-title" className="t-h2 mt-2 text-[clamp(2rem,4.5vw,2.75rem)]">
           {p.name}
@@ -59,8 +59,22 @@ function Featured() {
             <FiGithub aria-hidden="true" /> View code
           </a>
         </div>
+        <p className="t-small mt-3 text-muted">{p.demoNote}</p>
       </Reveal>
-      <ArchitectureDiagram />
+      <div className="grid content-start gap-6">
+        <img
+          src={`/img/${p.image.name}-1200.webp`}
+          srcSet={p.image.widths.map((w) => `/img/${p.image.name}-${w}.webp ${w}w`).join(", ")}
+          sizes="(min-width: 1280px) 560px, 92vw"
+          width={p.image.width}
+          height={p.image.height}
+          alt={p.image.alt}
+          loading="lazy"
+          decoding="async"
+          className="h-auto w-full rounded-2xl border border-rule"
+        />
+        <ArchitectureDiagram />
+      </div>
     </article>
   );
 }

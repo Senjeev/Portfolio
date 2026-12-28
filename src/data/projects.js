@@ -4,18 +4,27 @@ export const featuredProject = {
   id: "pair-programmer",
   name: "Real-time pair programming",
   date: "Nov 2025",
+  rebuilt: "Dec 2026",
   summary:
     "A collaborative code editor where several people join a room, edit the same code at once and see each other's changes instantly.",
   problem:
     "Pairing over a screen share means one person types while the other watches. Rooms let everyone edit together, with presence and typing indicators so it's clear who is doing what.",
   contribution: [
-    "Built a low-latency **collaborative editor** on FastAPI and WebSockets, with instant code synchronization and live typing indicators for concurrent users.",
-    "Implemented **Last Write Wins** conflict resolution, keeping room state in memory and saving code to **PostgreSQL** when users disconnect.",
-    "Designed a type-safe **React (TypeScript)** UI with dynamic room creation, regex-based autocomplete and real-time active user tracking.",
+    "Built a real-time **collaborative editor** on FastAPI and WebSockets where several people can type at once without losing a letter, using **CRDTs (Yjs)** to merge their edits.",
+    "Added **per-person undo**, automatic reconnection and coloured lines that show who changed what, with code saved to **PostgreSQL** every 5 seconds.",
+    "Designed a **React (TypeScript)** interface with secret invite links, light and dark themes and a phone layout, backed by over 200 automated tests.",
   ],
-  tech: ["fastapi", "react", "typescript", "redux", "websockets", "postgresql"],
+  tech: ["fastapi", "react", "typescript", "redux", "websockets", "Yjs (CRDT)", "postgresql"],
   repo: "https://github.com/Senjeev/pair-programmer",
   demo: "https://pair-programmer-lake.vercel.app/",
+  demoNote: "The server sleeps when nobody uses it, so the first room can take up to 30 seconds.",
+  image: {
+    name: "pair-room",
+    widths: [800, 1200, 1600],
+    width: 1040,
+    height: 560,
+    alt: "A room with Python code and three people. A line changed by Arjun is lit up in orange, with that name next to it.",
+  },
 };
 
 export const projects = [

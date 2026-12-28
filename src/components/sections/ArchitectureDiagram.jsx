@@ -1,7 +1,7 @@
 /**
  * How the pair-programming app is wired, drawn from its README:
- * browsers talk to FastAPI over WebSockets; room state lives in memory and is
- * saved to PostgreSQL when a user disconnects.
+ * browsers send their edits to FastAPI over WebSockets, which merges them; room
+ * state lives in memory and is saved to PostgreSQL every 5 seconds and on leave.
  */
 export function ArchitectureDiagram() {
   return (
@@ -14,8 +14,9 @@ export function ArchitectureDiagram() {
       >
         <title id="arch-title">Pair programming architecture</title>
         <desc id="arch-desc">
-          Two browsers running React exchange code updates with a FastAPI server over WebSockets. The server tracks rooms,
-          presence and typing, serves autocomplete over REST, and saves code to PostgreSQL when a user disconnects.
+          Two browsers running React exchange edits with a FastAPI server over WebSockets. The server merges everyone&apos;s
+          edits with a CRDT, tracks rooms, presence and typing, serves autocomplete over REST, and saves code to PostgreSQL
+          every 5 seconds and when someone leaves.
         </desc>
 
         <style>{`
@@ -50,13 +51,13 @@ export function ArchitectureDiagram() {
         <g className="d-node" style={{ "--i": 2 }}>
           <rect className="node-strong" x="12" y="128" width="376" height="104" rx="12" />
           <text className="t" x="28" y="154">FastAPI server</text>
-          <text className="s" x="28" y="176">Rooms with unique ids and user limits</text>
-          <text className="s" x="28" y="194">Live code sync, presence and typing indicators</text>
-          <text className="s" x="28" y="212">Last Write Wins conflict resolution, REST autocomplete</text>
+          <text className="s" x="28" y="176">Rooms with secret invite links and seat limits</text>
+          <text className="s" x="28" y="194">Merges everyone&apos;s edits (CRDT)</text>
+          <text className="s" x="28" y="212">Presence, typing indicators, REST autocomplete</text>
         </g>
 
         <path className="wire d-wire" d="M200 232 V268" />
-        <text className="s" x="210" y="255">on disconnect</text>
+        <text className="s" x="210" y="255">every 5 seconds and on leave</text>
 
         <g className="d-node" style={{ "--i": 3 }}>
           <rect className="node" x="96" y="268" width="208" height="50" rx="10" />
@@ -65,7 +66,7 @@ export function ArchitectureDiagram() {
         </g>
       </svg>
       <figcaption className="mt-3 text-sm text-muted">
-        Code changes stay in memory while people type and are written to the database when someone leaves.
+        Each browser sends only its own edits. The server merges them, so nobody overwrites anyone else.
       </figcaption>
     </figure>
   );
