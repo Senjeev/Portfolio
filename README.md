@@ -43,7 +43,8 @@ The resume download is `public/Senjeev-G.pdf`. Replace that file to update it.
 - Content is visible by default. An inline script in `index.html` adds `html.motion` only when the visitor has not asked for reduced motion and the page is not being printed; only then do reveal-once elements start hidden. `html.reveal-all` (a 2.5 s safety timer, and print) shows everything.
 - `Reveal` and `SplitText` register elements with one shared IntersectionObserver that adds `.is-in` once. Only `transform`, `opacity` and `clip-path` animate.
 - Scroll-linked motion (progress bar, experience spine, hero parallax, architecture diagram) uses CSS scroll timelines and falls back to a static end state where they are not supported.
-- Magnetic buttons and the "Read details" cursor label run only on fine pointers (`useMagnetic`, `CursorLabel`).
+- Magnetic buttons, the "Read details" cursor label and the star trail run only on fine pointers (`useMagnetic`, `CursorLabel`, `CursorTrail`). The trail's timing and star count are in `src/motion/trail.js`.
+- The smaller project cards stack with `position: sticky` (`.project-row` in `src/index.css`). Phones, short windows and reduced motion get a plain list.
 - Print styles are in `src/print.css`.
 
 ## Structure
@@ -58,7 +59,7 @@ src/
   data/        content
   hooks/       useActiveSection, useScrolledPast, useTheme, usePrefersReducedMotion
   lib/         contact form, clipboard, skill usage, tech icons, rich text
-  motion/      Reveal, SplitText, Magnetic, CursorLabel, revealObserver, useMagnetic,
+  motion/      Reveal, SplitText, Magnetic, CursorLabel, CursorTrail, revealObserver, useMagnetic,
                useMediaQuery, motion tokens
   tokens.css   design tokens
   motion.css   keyframes, reveal states, scroll timelines

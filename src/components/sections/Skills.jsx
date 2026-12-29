@@ -11,11 +11,17 @@ export function Skills() {
 
   return (
     <Section id="skills" title="Skills" intro="Select any skill to see where I've used it.">
-      <div className="grid gap-x-10 gap-y-10 sm:grid-cols-2 xl:grid-cols-3">
+      <div className="grid gap-5 sm:grid-cols-2 xl:grid-cols-3">
         {skillGroups.map((group, groupIndex) => {
           const picked = group.skills.find((skill) => skill.id === selected);
           return (
-            <Reveal key={group.title} as="section" aria-labelledby={`skills-${groupIndex}`} index={groupIndex % 3}>
+            <Reveal
+              key={group.title}
+              as="section"
+              aria-labelledby={`skills-${groupIndex}`}
+              index={groupIndex % 3}
+              className="card card-lift p-5 sm:p-6"
+            >
               <h3 id={`skills-${groupIndex}`} className="t-h3 text-[1.25rem]">
                 {group.title}
               </h3>
@@ -28,7 +34,7 @@ export function Skills() {
                         type="button"
                         aria-pressed={isSelected}
                         onClick={() => setSelected(isSelected ? null : skill.id)}
-                        className={`chip skill-chip ${isSelected ? "skill-chip-selected" : ""}`}
+                        className={`chip skill-chip text-left ${isSelected ? "skill-chip-selected" : ""}`}
                       >
                         <TechGlyph entry={skill.id} className="skill-chip-icon" />
                         {skill.name}
