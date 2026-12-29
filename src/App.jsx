@@ -9,6 +9,7 @@ import { Skills } from "./components/sections/Skills";
 import { Projects } from "./components/sections/Projects";
 import { Education } from "./components/sections/Education";
 import { Contact } from "./components/sections/Contact";
+import { CursorTrail } from "./motion/CursorTrail";
 
 function App() {
   // The app is running: cancel the inline script's reveal-all safety timer.
@@ -30,6 +31,7 @@ function App() {
       </main>
       <Footer />
       <BackToTop />
+      <CursorTrail />
     </>
   );
 }

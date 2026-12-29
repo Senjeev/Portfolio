@@ -82,11 +82,11 @@ function Featured() {
 function ProjectRow({ project, index, onOpen }) {
   const Icon = projectIcons[project.id] ?? FiArrowRight;
   return (
-    <Reveal as="li" index={index} className="project-row group relative">
+    <Reveal as="li" className="project-row card card-lift group" style={{ "--card": index }}>
       <div className="project-row-fill" aria-hidden="true" />
       <div
         data-cursor-label
-        className="relative grid grid-cols-[auto_minmax(0,1fr)] items-start gap-x-5 gap-y-3 px-1 py-7 sm:px-4 lg:grid-cols-[auto_minmax(0,1fr)_auto]"
+        className="relative grid grid-cols-[auto_minmax(0,1fr)] items-start gap-x-5 gap-y-3 p-5 sm:p-7 lg:grid-cols-[auto_minmax(0,1fr)_auto]"
       >
         <span
           aria-hidden="true"
@@ -145,7 +145,7 @@ export function Projects() {
       <Featured />
 
       <h3 className="t-h3 mt-24">More projects</h3>
-      <ul ref={listRef} className="project-list mt-5 border-t border-rule">
+      <ul ref={listRef} className="project-list mt-5" style={{ "--cards": projects.length }}>
         {projects.map((project, index) => (
           <ProjectRow key={project.id} project={project} index={index} onOpen={openProject} />
         ))}
