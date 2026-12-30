@@ -66,21 +66,29 @@ export function CursorTrail() {
       stars = [...stars, ...more].slice(-TRAIL.max);
       if (!frame) frame = requestAnimationFrame(tick);
     };
-    const allowed = (event) => event.pointerType === "mouse" && !event.target.closest?.(QUIET);
+    const allowed = (event) =>
+      event.pointerType === "mouse" &&
+      performance.now() - scrolledAt >= TRAIL.scrollPause &&
+      !event.target.closest?.(QUIET);
 
     const onMove = (event) => {
-      const now = performance.now();
-      if (!allowed(event) || now - scrolledAt < TRAIL.scrollPause) return;
+      if (!allowed(event)) return;
       const { clientX: x, clientY: y } = event;
       if (last && Math.hypot(x - last.x, y - last.y) < TRAIL.spacing) return;
       last = { x, y };
-      add([trailStar(x, y, now)]);
+      add([trailStar(x, y, performance.now())]);
     };
     const onDown = (event) => {
       if (allowed(event)) add(burstStars(event.clientX, event.clientY, performance.now()));
     };
     const onScroll = () => {
       scrolledAt = performance.now();
+      if (!stars.length) return;
+      // Stars sit at fixed screen positions, so they would slide over the page.
+      stars = [];
+      cancelAnimationFrame(frame);
+      frame = 0;
+      context.clearRect(0, 0, window.innerWidth, window.innerHeight);
     };
 
     const themeObserver = new MutationObserver(readColours);

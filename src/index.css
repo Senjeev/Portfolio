@@ -626,6 +626,13 @@
     .project-row:has(:focus-visible) {
       z-index: 1;
     }
+
+    /* Without :has(), any focus brings the card forward, mouse clicks included. */
+    @supports not selector(:has(*)) {
+      .project-row:focus-within {
+        z-index: 1;
+      }
+    }
   }
 
   /* The fill sweeps in from the left (transform only). */
