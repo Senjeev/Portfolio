@@ -4,7 +4,7 @@
 export const experience = [
   {
     id: "foxsense",
-    role: "Full Stack Developer",
+    role: "Associate Software Developer (Full Stack)",
     company: "Foxsense Innovations",
     start: "Apr 2026",
     end: "Present",
@@ -20,7 +20,7 @@ export const experience = [
   },
   {
     id: "adapt",
-    role: "Software Engineer",
+    role: "Software Engineer (including 6-month internship)",
     company: "Adapt.io",
     start: "Dec 2024",
     end: "Nov 2025",

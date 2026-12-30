@@ -4,7 +4,7 @@ export const profile = {
   role: "Full stack developer",
   company: "Foxsense Innovations",
   location: "Avinashi, Tiruppur",
-  experience: "1.5 years",
+  experience: "1+ years",
   email: "senjeevganesan77@gmail.com",
   phone: "+91 88707 05569",
   phoneHref: "tel:+918870705569",
@@ -17,7 +17,7 @@ export const profile = {
   summary:
     "I build Chrome extensions, secure credential workflows, REST APIs and data pipelines with React, TypeScript, NestJS, Node.js and Python.",
   about: [
-    "I'm a full stack developer from Avinashi, Tiruppur, with about a year and a half of professional experience. Most of my work sits where the browser meets the backend: Chrome extensions, the APIs behind them, and the data they move.",
+    "I'm a full stack developer from Avinashi, Tiruppur, with 1+ years of professional experience. Most of my work sits where the browser meets the backend: Chrome extensions, the APIs behind them, and the data they move.",
     "At Foxsense Innovations I build features for a customer-facing extension and its admin side with NestJS, React and AWS. Before that, at Adapt.io, I wrote asynchronous Python crawlers and FastAPI services for enterprise data extraction.",
     "I started with HTML, CSS and PHP, building an e-Sevai clone, and grew into full stack work with the MERN stack. Today I also use Claude Code and the Model Context Protocol (MCP) for AI-assisted development.",
   ],
